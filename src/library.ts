@@ -22,6 +22,15 @@ add("archive",[["rare","Rare book cabinet",1800,2,1,0,.25,"shelf"],["manuscript"
 add("research",[["researchPC","Research computer",3500,2,1,0,.4,"computer"],["server","Digital archive",4500,1,2,100,.2,"computer"],["analysis","Analysis desk",5000,2,1,0,.5,"desk"]]);
 add("hall",[["grand","Grand bookshelf",8000,3,1,200,.25,"shelf"],["statue","Statue",3000,1,1,0,.1,"plant"],["stage","Presentation stage",10000,3,2,300,.3,"table"]]);
 add("*",[["plant","Potted plant",90,1,1,0,.01,"plant"],["bench","Bench",160,2,1,0,.02,"chair"],["rug","Rug",120,2,2,0,.01,"rug"]]);
+add("reception",[["kiosk","Self-checkout kiosk",280,1,1,8,0,"computer"],["sign","Welcome sign",90,1,1,0,0.01,"sign"],["locker","Visitor lockers",190,2,1,5,0,"box"]]);
+add("collection",[["ladder","Rolling library ladder",130,1,2,3,0,"ladder"],["readingChair","Reading armchair",160,1,1,2,0.01,"chair"],["atlas","Atlas stand",320,1,1,8,0,"desk"]]);
+add("study",[["whiteboard","Whiteboard",180,2,1,0,0.03,"board"],["cubicle","Study carrel",350,1,2,0,0.07,"desk"],["notebook","Notebook station",200,1,1,0,0.04,"desk"]]);
+add("writing",[["typewriter","Typewriter",350,1,1,0,0.06,"computer"],["paper","Paper cabinet",250,1,1,8,0,"box"],["press","Binding press",850,2,1,20,0,"computer"],["draft","Drafting table",650,2,2,0,0.14,"table"]]);
+add("cafe",[["fridge","Drinks fridge",550,1,1,18,0,"box"],["sink","Wash station",280,1,1,5,0,"desk"],["vending","Vending machine",900,1,1,32,0,"computer"]]);
+add("store",[["till","Checkout counter",750,2,1,25,0,"desk"],["postcard","Postcard spinner",450,1,1,18,0,"shelf"],["bag","Gift wrapping station",600,2,1,22,0,"desk"],["stock","Stock cabinet",650,1,1,20,0,"box"]]);
+add("archive",[["vault","Manuscript vault",2400,2,1,45,0,"box"],["scanner","Document scanner",1900,1,1,0,0.18,"computer"],["globe","Antique globe",1100,1,1,0,0.08,"decor"],["preserve","Preservation station",2800,2,1,0,0.3,"desk"]]);
+add("research",[["microscope","Microscope bench",2500,2,1,0,0.2,"desk"],["terminalLab","Data terminal",2800,1,1,0,0.25,"computer"],["network","Network rack",3200,1,1,75,0,"computer"],["projector","Research projector",3800,2,1,0,0.3,"computer"]]);
+add("hall",[["chandelier","Grand chandelier",2400,2,2,0,0.08,"decor"],["podium","Speaker podium",1600,1,1,0,0.1,"desk"],["exhibit","Exhibition plinth",2800,2,1,90,0,"box"],["piano","Grand piano",5000,2,2,120,0,"decor"]]);
 export type Furniture={uid:string;kind:string;x:number;y:number;level:number;rot:boolean};
 export type Library={rooms:string[];items:Furniture[]};
 export const starter=():Library=>({rooms:["reception"],items:[{uid:"starter",kind:"desk",x:14,y:23,level:1,rot:false}]});
