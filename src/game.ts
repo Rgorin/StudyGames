@@ -2094,7 +2094,7 @@ export const QUESTIONS:Question[]=[
     "explanation": "Reasoning explains how evidence supports a claim."
   }
 ];
-export type Save={version:1;library?:Library;visits?:number;rewardLevel?:number;land?:number;decor?:{x:number;y:number;kind:string}[];subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];lastSaved:number};
+export type Save={version:1;library?:Library;visits?:number;rewardLevel?:number;land?:number;decor?:{x:number;y:number;kind:string}[];subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];learning?:Record<string,{missed:boolean;last:number}>;lastSaved:number};
 export function freshSave():Save {return {version:1,library:starter(),rewardLevel:0,land:0,decor:[],subject:"english",coins:180,xp:0,answered:0,correct:0,streak:0,buildings:{desk:1,shelf:0,reading:0,archive:0,printing:0,wing:0},staff:{librarian:0,assistant:0,editor:0,archivist:0},unlocked:["english"],questionHistory:[],lastSaved:Date.now()};}
 export function loadSave():Save {try{const raw=localStorage.getItem("studyworlds-save-v1");if(!raw)return freshSave();const v=JSON.parse(raw);if(v?.version!==1||typeof v.coins!=="number")return freshSave();const starter=freshSave();return {...starter,...v,buildings:{...starter.buildings,...v.buildings},staff:{...starter.staff,...v.staff},lastSaved:Date.now()};}catch{return freshSave();}}
 export function rate(s:Save){return furnitureIncome(s.library||starter())+(BUILDINGS.reduce((a,b)=>a+(s.buildings[b.id]||0)*b.income,0)+STAFF.reduce((a,p)=>a+(s.staff[p.id]||0)*p.income,0))/5;}
@@ -2104,3 +2104,15 @@ export function nextQuestion(history:string[],previous?:string,questions:Questio
 export const rewardMultiplier=(s:Save)=>1+furnitureBonus(s.library||starter())+(s.rewardLevel||0)*0.25+Object.values(s.buildings).reduce((a,n)=>a+n,0)*0.05;
 export const rewardCost=(s:Save)=>Math.round(250*Math.pow(1.65,s.rewardLevel||0));
 export const questionReward=(s:Save,q:Question)=>Math.round(((q.difficulty==="Hard"?180:q.difficulty==="Medium"?120:80)+Math.min(s.streak,10)*15)*rewardMultiplier(s));
+
+export function learnStatus(s:Save,id:string){return s.learning?.[id]?.missed?"Previously missed":s.questionHistory.includes(id)||s.learning?.[id]?"Seen before":"New";}
+export function adaptiveQuestion(s:Save,previous?:string,bank:Question[]=QUESTIONS):Question{
+ const pool=bank.filter(q=>q.id!==previous);if(!pool.length)return bank[0]||QUESTIONS[0];
+ const missed=pool.filter(q=>s.learning?.[q.id]?.missed);
+ const due=missed.filter(q=>s.answered-(s.learning?.[q.id]?.last??0)>=3);
+ const unseen=pool.filter(q=>learnStatus(s,q.id)==="New");
+ const recent=new Set(s.questionHistory.slice(-5));
+ const review=pool.filter(q=>!recent.has(q.id)&&!s.learning?.[q.id]?.missed);
+ const list=due.length?due:unseen.length?unseen:review.length?review:missed.length?missed:pool;
+ return list[Math.floor(Math.random()*list.length)];
+}
