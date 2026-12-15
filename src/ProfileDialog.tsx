@@ -4,7 +4,7 @@ import {profileRequest,errorMessage,type Session,type SyncStatus} from "./cloud"
 
 type Props={session:Session|null;status:SyncStatus;onClose:()=>void;
  onCreate:(name:string,pin:string)=>Promise<string>;onLogin:(name:string,pin:string)=>Promise<string>;
- onLogout:()=>Promise<void>;onSync:()=>Promise<void>;onReload:()=>Promise<void>;onWelcome:(message:string)=>void};
+ onLogout:()=>Promise<void>;onSync:()=>Promise<boolean>;onReload:()=>Promise<boolean>;onWelcome:(message:string)=>void};
 type Mode="start"|"create"|"open"|"account";
 export default function ProfileDialog(p:Props){
  const [mode,setMode]=useState<Mode>(p.session?"account":"start");
@@ -47,8 +47,8 @@ export default function ProfileDialog(p:Props){
      <span>{p.status==="saved"?"Progress saved to Google Sheets":p.status==="saving"?"Saving progress…":p.status==="connecting"?"Connecting to your profile…":p.status==="conflict"?"A newer save exists on another device":p.status==="offline"?"Cloud connection interrupted":"Local progress"}</span></div>
     {p.status==="conflict"&&<p className="profile-warning">Your current device has an older version. Reloading the cloud save replaces unsynced changes on this device.</p>}
     {p.status==="offline"&&<p className="profile-warning">Your game keeps saving locally. Your browser still saves locally. Reconnecting may replace unsynced changes with the cloud version.</p>}
-    <button className="profile-primary" disabled={busy||p.status==="connecting"} onClick={async()=>{setBusy(true);await (p.status==="conflict"?p.onReload():p.onSync());setBusy(false)}}>{p.status==="conflict"?"Reload cloud save":p.status==="offline"?"Reconnect":"Save progress now"}</button>
-    <div className="profile-account-actions"><button onClick={()=>change("start")}>Switch profile</button><button disabled={busy} onClick={async()=>{setBusy(true);try{await p.onLogout();p.onWelcome("Signed out. Local guest game started.");change("start")}finally{setBusy(false)}}}>Sign out</button></div>
+    <button className="profile-primary" disabled={busy||p.status==="connecting"} onClick={async()=>{setBusy(true);try{const ok=await (p.status==="conflict"?p.onReload():p.onSync());if(!ok)setError("Unable to sync right now. Your progress remains in this browser.");else setError("")}catch(e){setError(errorMessage(e instanceof Error?e.message:"server_error"))}finally{setBusy(false)}}}>{p.status==="conflict"?"Reload cloud save":p.status==="offline"?"Reconnect":"Save progress now"}</button>
+    <div className="profile-account-actions"><button disabled={busy} onClick={async()=>{setBusy(true);try{if(await p.onSync())change("start");else setError(errorMessage("unsynced_changes"))}catch(e){setError(errorMessage(e instanceof Error?e.message:"server_error"))}finally{setBusy(false)}}}>Switch profile</button><button disabled={busy} onClick={async()=>{setBusy(true);try{await p.onLogout();p.onWelcome("Signed out. Local guest game started.");change("start")}catch(e){setError(errorMessage(e instanceof Error?e.message:"server_error"))}finally{setBusy(false)}}}>Sign out</button></div>{error&&<div className="profile-error" role="alert">{error}</div>}
    </>:<>
     <button className="profile-back" onClick={()=>change("start")}><ArrowLeft size={16}/> Back</button>
     <h2>{mode==="create"?"Create your profile":"Open your profile"}</h2>
