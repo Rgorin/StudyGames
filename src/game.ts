@@ -739,12 +739,12 @@ export const QUESTIONS:Question[]=[
     "explanation": "Choose evidence directly relevant to the claim."
   }
 ];
-export type Save={version:1;rewardLevel?:number;subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];lastSaved:number};
-export function freshSave():Save {return {version:1,rewardLevel:0,subject:"english",coins:180,xp:0,answered:0,correct:0,streak:0,buildings:{desk:1,shelf:0,reading:0,archive:0,printing:0,wing:0},staff:{librarian:0,assistant:0,editor:0,archivist:0},unlocked:["english"],questionHistory:[],lastSaved:Date.now()};}
+export type Save={version:1;rewardLevel?:number;land?:number;decor?:{x:number;y:number;kind:string}[];subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];lastSaved:number};
+export function freshSave():Save {return {version:1,rewardLevel:0,land:0,decor:[],subject:"english",coins:180,xp:0,answered:0,correct:0,streak:0,buildings:{desk:1,shelf:0,reading:0,archive:0,printing:0,wing:0},staff:{librarian:0,assistant:0,editor:0,archivist:0},unlocked:["english"],questionHistory:[],lastSaved:Date.now()};}
 export function loadSave():Save {try{const raw=localStorage.getItem("studyworlds-save-v1");if(!raw)return freshSave();const v=JSON.parse(raw);if(v?.version!==1||typeof v.coins!=="number")return freshSave();const starter=freshSave();return {...starter,...v,buildings:{...starter.buildings,...v.buildings},staff:{...starter.staff,...v.staff},lastSaved:Date.now()};}catch{return freshSave();}}
 export function rate(s:Save){return (BUILDINGS.reduce((a,b)=>a+(s.buildings[b.id]||0)*b.income,0)+STAFF.reduce((a,p)=>a+(s.staff[p.id]||0)*p.income,0))/5;}
 export function price(b:Building,level:number){return Math.floor(b.base*Math.pow(1.65,level));}
-export function nextQuestion(history:string[],previous?:string,questions:Question[]=QUESTIONS){const pool=questions.filter(q=>q.id!==previous);const unseen=pool.filter(q=>!history.includes(q.id));const list=unseen.length?unseen:pool;return list[Math.floor(Math.random()*list.length)];}
+export function nextQuestion(history:string[],previous?:string,questions:Question[]=QUESTIONS){const pool=questions.length===1?questions:questions.filter(q=>q.id!==previous);const unseen=pool.filter(q=>!history.includes(q.id));const list=unseen.length?unseen:pool;return list[Math.floor(Math.random()*list.length)];}
 
 export const rewardMultiplier=(s:Save)=>1+(s.rewardLevel||0)*0.25+Object.values(s.buildings).reduce((a,n)=>a+n,0)*0.05;
 export const rewardCost=(s:Save)=>Math.round(250*Math.pow(1.65,s.rewardLevel||0));
