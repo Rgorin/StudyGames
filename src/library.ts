@@ -29,6 +29,6 @@ export const itemDef=(f:Furniture)=>ITEMS.find(i=>i.id===f.kind)!;
 export const size=(f:Furniture)=>{const d=itemDef(f);return f.rot?[d.h,d.w]:[d.w,d.h]};
 export const upgradeCost=(f:Furniture)=>Math.round(itemDef(f).cost*Math.pow(1.8,f.level));
 export const roomAt=(x:number,y:number)=>ROOMS.find(r=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h);
-export function canPlace(l:Library,f:Furniture){const d=itemDef(f);if(!d)return false;const [w,h]=size(f),r=roomAt(f.x,f.y);if(!r||!l.rooms.includes(r.id)||(d.room!=="*"&&d.room!==r.id))return false;if(f.x<r.x+1||f.y<r.y+1||f.x+w>r.x+r.w-1||f.y+h>r.y+r.h-1)return false;const aisle=r.x+Math.floor(r.w/2);if(f.x<=aisle&&f.x+w>aisle)return false;return !l.items.some(o=>{if(o.uid===f.uid)return false;const [ow,oh]=size(o);return f.x<o.x+ow&&f.x+w>o.x&&f.y<o.y+oh&&f.y+h>o.y});}
+export function canPlace(l:Library,f:Furniture){const d=itemDef(f);if(!d)return false;const [w,h]=size(f);if(f.x<0||f.y<0||f.x+w>34||f.y+h>31)return false;for(let y=f.y;y<f.y+h;y++)for(let x=f.x;x<f.x+w;x++){const r=roomAt(x,y);if(r&&!l.rooms.includes(r.id))return false;}return !l.items.some(o=>{if(o.uid===f.uid)return false;const rug=d.style==="rug",otherRug=itemDef(o).style==="rug";if(rug!==otherRug)return false;const [ow,oh]=size(o);return f.x<o.x+ow&&f.x+w>o.x&&f.y<o.y+oh&&f.y+h>o.y});}
 export const furnitureIncome=(l:Library)=>l.items.reduce((n,f)=>n+itemDef(f).income*Math.pow(1.7,f.level-1),0)/60;
 export const furnitureBonus=(l:Library)=>l.items.reduce((n,f)=>n+itemDef(f).bonus*f.level,0);
