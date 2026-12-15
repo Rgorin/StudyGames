@@ -101,6 +101,18 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
   const id=window.setTimeout(()=>{void sync()},1300);
   return()=>clearTimeout(id);
  },[save.answered,save.library,save.staff,save.buildings,save.rewardLevel,save.learning]);
+ const retry=async()=>{if(ready.current)await sync();else await resume();};
+ const reset=async()=>{
+  const fresh=freshSave(),s=sessionRef.current;
+  if(s){if(!ready.current||inFlight.current)throw Error("service_unavailable");
+   inFlight.current=true;
+   try{const d=await profileRequest({action:"save",token:s.token,revision:revision.current,save:fresh});
+    if(!d.ok){if(d.error==="conflict"){ready.current=false;setStatus("conflict")}throw Error(d.error||"server_error")}
+    if(!Number.isInteger(d.revision))throw Error("server_error");revision.current=d.revision!;lastSent.current=JSON.stringify(fresh);setStatus("saved");
+   }finally{inFlight.current=false;}
+  }
+  saveRef.current=fresh;setSave(fresh);
+ };
  const logout=async()=>{
   const s=sessionRef.current;
   if(s){await sync();try{await profileRequest({action:"logout",token:s.token})}catch{}}
@@ -108,5 +120,5 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
   localStorage.removeItem(SESSION_KEY);localStorage.removeItem("studyworlds-save-v1");
   setSession(null);setStatus("local");setSave(freshSave());
  };
- return {session,status,create,login,logout,resume,sync};
+ return {session,status,create,login,logout,resume,sync,retry,reset};
 }
