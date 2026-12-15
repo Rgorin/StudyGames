@@ -111,7 +111,7 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
   if(!ready.current)return;
   const id=window.setTimeout(()=>{void sync()},1300);
   return()=>clearTimeout(id);
- },[save.answered,save.library,save.staff,save.buildings,save.rewardLevel,save.learning]);
+ },[save.space,save.answered,save.library,save.staff,save.buildings,save.rewardLevel,save.learning]);
  const retry=async():Promise<boolean>=>ready.current?sync():resume();
  const reset=async()=>{
   const fresh=freshSave(),s=sessionRef.current;
