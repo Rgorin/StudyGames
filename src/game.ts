@@ -1,0 +1,43 @@
+export type Subject = "english" | "math" | "science" | "history";
+export type BuildingId = "desk" | "shelf" | "reading" | "archive" | "printing" | "wing";
+export type StaffId = "librarian" | "assistant" | "editor" | "archivist";
+export type Building = { id: BuildingId; name: string; emoji: string; description: string; base: number; income: number; max: number; x: number; y: number; w: number; h: number; color: string; requires?: BuildingId };
+export const BUILDINGS: Building[] = [
+ {id:"desk",name:"Front Desk",emoji:"🛎️",description:"Welcome your first readers.",base:80,income:1,max:8,x:9,y:10,w:3,h:2,color:"#b98250"},
+ {id:"shelf",name:"Book Shelves",emoji:"📚",description:"Fill your library with books.",base:160,income:3,max:10,x:5,y:7,w:3,h:2,color:"#9c6c47"},
+ {id:"reading",name:"Reading Nook",emoji:"🪑",description:"A quiet corner for visitors.",base:350,income:7,max:8,x:13,y:7,w:4,h:3,color:"#ba8c60",requires:"shelf"},
+ {id:"archive",name:"Rare Archives",emoji:"📜",description:"Preserve extraordinary texts.",base:950,income:18,max:6,x:4,y:13,w:4,h:3,color:"#8466a1",requires:"reading"},
+ {id:"printing",name:"Print Studio",emoji:"🖋️",description:"Publish your own stories.",base:2400,income:45,max:6,x:13,y:13,w:4,h:3,color:"#6795a3",requires:"archive"},
+ {id:"wing",name:"Grand Library Wing",emoji:"🏛️",description:"Expand into a famous institution.",base:6500,income:120,max:5,x:8,y:3,w:5,h:3,color:"#b69d6d",requires:"printing"}
+];
+export type Staff = {id:StaffId;name:string;emoji:string;description:string;cost:number;income:number;required?:BuildingId};
+export const STAFF:Staff[]=[
+{id:"librarian",name:"Librarian",emoji:"👩‍💼",description:"Helps visitors find books.",cost:230,income:2},
+{id:"assistant",name:"Library Assistant",emoji:"🧑‍🎓",description:"Keeps the books organized.",cost:550,income:5,required:"shelf"},
+{id:"editor",name:"Editor",emoji:"👩‍💻",description:"Creates and publishes stories.",cost:1600,income:15,required:"reading"},
+{id:"archivist",name:"Archivist",emoji:"🧑‍🏫",description:"Studies your oldest collections.",cost:3800,income:40,required:"archive"}
+];
+export type Question={id:string;topic:string;difficulty:"Easy"|"Medium"|"Hard";text:string;answers:[string,string,string,string];correct:number;explanation:string};
+export const QUESTIONS:Question[]=[
+{id:"e1",topic:"Grammar",difficulty:"Easy",text:"Which of these is a complete sentence?",answers:["Because I was tired.","Running through the park.","The librarian opened the door.","After the bell rang."],correct:2,explanation:"A complete sentence needs a subject and a verb and must express a complete thought."},
+{id:"e2",topic:"Parts of Speech",difficulty:"Easy",text:"Which word is an adverb in: 'She read the book quietly'?",answers:["She","read","book","quietly"],correct:3,explanation:"An adverb modifies a verb, adjective, or another adverb. Quietly describes how she read."},
+{id:"e3",topic:"Clauses",difficulty:"Medium",text:"Which is a dependent clause?",answers:["The class began.","When the rain stopped","He closed the book.","We walked home."],correct:1,explanation:"'When the rain stopped' has a subject and verb but cannot stand alone as a complete sentence."},
+{id:"e4",topic:"Phrases",difficulty:"Medium",text:"Which is a prepositional phrase?",answers:["Because he laughed","The dog barked","Under the old table","She was studying"],correct:2,explanation:"'Under the old table' begins with a preposition and has no subject–verb pair."},
+{id:"e5",topic:"Punctuation",difficulty:"Easy",text:"Which sentence uses an apostrophe correctly?",answers:["The book's covers are torn.","Its' raining today.","The student's essay is excellent.","The cat chased it's tail."],correct:2,explanation:"'Student's' shows possession by one student. 'It's' means 'it is'."},
+{id:"e6",topic:"Figurative Language",difficulty:"Medium",text:"'The wind whispered through the trees' uses which device?",answers:["Hyperbole","Personification","Alliteration","Irony"],correct:1,explanation:"Personification gives a nonhuman thing a human action: whispering."},
+{id:"e7",topic:"Literature",difficulty:"Medium",text:"What is the central message or lesson of a story called?",answers:["Setting","Plot","Theme","Conflict"],correct:2,explanation:"Theme is the larger insight or message conveyed by a work."},
+{id:"e8",topic:"Grammar",difficulty:"Hard",text:"Which sentence contains a semicolon used correctly?",answers:["I was tired; because I had studied.","The library was quiet; everyone was reading.","The librarian; opened the door.","Although it rained; we stayed."],correct:1,explanation:"A semicolon can join two closely related independent clauses."},
+{id:"e9",topic:"Literature",difficulty:"Hard",text:"Which example best demonstrates dramatic irony?",answers:["A character makes a joke.","Readers know the letter is fake, but the hero trusts it.","A storm foreshadows danger.","A character speaks directly to the audience."],correct:1,explanation:"Dramatic irony occurs when the audience knows something a character does not."},
+{id:"e10",topic:"Clauses",difficulty:"Medium",text:"Which sentence contains an independent and a dependent clause?",answers:["The lamp and the table.","After dinner, we read a novel.","Because it was late.","Reading and writing."],correct:1,explanation:"'After dinner' is a phrase, not a dependent clause. This question is intentionally replaced below."},
+{id:"e11",topic:"Clauses",difficulty:"Medium",text:"Which sentence contains an independent and a dependent clause?",answers:["The lamp and the table.","Although it was late, we kept reading.","Because it was late.","Reading and writing."],correct:1,explanation:"'Although it was late' is dependent; 'we kept reading' can stand alone."},
+{id:"e12",topic:"Vocabulary",difficulty:"Easy",text:"Which word is closest in meaning to 'concise'?",answers:["Lengthy","Brief","Confusing","Loud"],correct:1,explanation:"Concise means brief and clear without unnecessary words."},
+{id:"e13",topic:"MLA",difficulty:"Medium",text:"Which parenthetical citation follows standard MLA author-page format?",answers:["(Orwell, p. 35)","(George Orwell 35)","(Orwell 35)","(35 Orwell)"],correct:2,explanation:"MLA in-text citations generally use the author's last name and page number without a comma."},
+{id:"e14",topic:"Writing",difficulty:"Hard",text:"Which is the strongest thesis statement?",answers:["This essay is about books.","There are many libraries.","Public libraries improve communities by expanding access to learning and technology.","I think libraries are nice."],correct:2,explanation:"A strong thesis makes a specific, arguable claim and gives the direction of an essay."}
+].filter(q=>q.id!=="e10");
+export type Save={version:1;subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];lastSaved:number};
+export function freshSave():Save {return {version:1,subject:"english",coins:180,xp:0,answered:0,correct:0,streak:0,buildings:{desk:1,shelf:0,reading:0,archive:0,printing:0,wing:0},staff:{librarian:0,assistant:0,editor:0,archivist:0},unlocked:["english"],questionHistory:[],lastSaved:Date.now()};}
+export function loadSave():Save {try{const raw=localStorage.getItem("studyworlds-save-v1");if(!raw)return freshSave();const v=JSON.parse(raw);if(v?.version!==1||typeof v.coins!=="number")return freshSave();const starter=freshSave();return {...starter,...v,buildings:{...starter.buildings,...v.buildings},staff:{...starter.staff,...v.staff},lastSaved:Date.now()};}catch{return freshSave();}}
+export function rate(s:Save){return BUILDINGS.reduce((a,b)=>a+(s.buildings[b.id]||0)*b.income,0)+STAFF.reduce((a,p)=>a+(s.staff[p.id]||0)*p.income,0);}
+export function price(b:Building,level:number){return Math.floor(b.base*Math.pow(1.65,level));}
+export function nextQuestion(history:string[],previous?:string){const pool=QUESTIONS.filter(q=>q.id!==previous);const unseen=pool.filter(q=>!history.includes(q.id));const list=unseen.length?unseen:pool;return list[Math.floor(Math.random()*list.length)];}
+export const WORLD_INFO=[{id:"english",name:"The Grand Library",subtitle:"Read. Write. Build.",icon:"📚",status:"Open",color:"#b88759"},{id:"math",name:"Number City",subtitle:"Build a mathematical metropolis.",icon:"🧮",status:"Coming soon",color:"#7395cd"},{id:"science",name:"Discovery Labs",subtitle:"Research inventions and experiments.",icon:"🧪",status:"Coming soon",color:"#83ae8b"},{id:"history",name:"Time Travelers",subtitle:"Rebuild civilizations across time.",icon:"🏛️",status:"Coming soon",color:"#b59a76"}] as const;
