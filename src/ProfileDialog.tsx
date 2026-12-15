@@ -1,4 +1,4 @@
-import {useEffect,useState} from "react";
+import {useEffect,useState,type FormEvent} from "react";
 import {Check,Cloud,CloudOff,Eye,EyeOff,LockKeyhole,UserRound,ArrowLeft,X} from "lucide-react";
 import {profileRequest,errorMessage,type Session,type SyncStatus} from "./cloud";
 
@@ -18,7 +18,7 @@ export default function ProfileDialog(p:Props){
  },[pin,mode]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==="Escape"&&!busy)p.onClose()};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[busy,p.onClose]);
  const change=(next:Mode)=>{setMode(next);setError("");setAvailability("idle");setName("");setPin("");setShowPin(false)};
- const submit=async(e:React.FormEvent)=>{
+ const submit=async(e:FormEvent)=>{
   e.preventDefault();setError("");
   if(name.trim().length<2||name.trim().length>32){setError("Name must be 2–32 characters.");return}
   if(!/^[0-9]{8}$/.test(pin)){setError("Your PIN must have exactly 8 numbers.");return}
