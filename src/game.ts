@@ -737,6 +737,1360 @@ export const QUESTIONS:Question[]=[
     ],
     "correct": 2,
     "explanation": "Choose evidence directly relevant to the claim."
+  },
+  {
+    "id": "eng130-57",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The orchestra rehearsed until sunset",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-58",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The goalkeeper blocked the final shot",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-59",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Our class visited the museum",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-60",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The lights flickered during the storm",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-61",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The editor revised the final paragraph",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-62",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The team celebrated its victory",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-63",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Several students volunteered at the shelter",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-64",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The train arrived ten minutes early",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-65",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The audience applauded the performers",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-66",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The librarian returned the books",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-67",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The photographer captured the sunset",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-68",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: The debate ended before lunch",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 0,
+    "explanation": "Contains a subject and verb and expresses a complete thought."
+  },
+  {
+    "id": "eng130-69",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Although the roads were icy",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-70",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Because the speaker arrived late",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-71",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: While the audience waited quietly",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-72",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: When the final bell rang",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-73",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: If the weather improves tomorrow",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-74",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Before the orchestra began playing",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-75",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Since the library closed early",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-76",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Until the coach returns",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-77",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: As the sun disappeared behind the hills",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-78",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: After the students finished their projects",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-79",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Although the ending surprised everyone",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-80",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Because the printer stopped working",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 1,
+    "explanation": "Contains a subject and verb but cannot stand alone."
+  },
+  {
+    "id": "eng130-81",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Across the crowded gymnasium",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-82",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: During the final rehearsal",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-83",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: With a stack of unfinished assignments",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-84",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Running toward the finish line",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-85",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: To finish the project on time",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-86",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Under the old wooden bridge",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-87",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Surrounded by cheering fans",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-88",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Throughout the entire semester",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-89",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Without a clear explanation",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-90",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Hoping for a better result",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-91",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: Near the entrance to the auditorium",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-92",
+    "topic": "Phrases and clauses",
+    "difficulty": "Medium",
+    "text": "Classify the following words: After the championship game",
+    "answers": [
+      "Independent clause (IC)",
+      "Dependent clause (DC)",
+      "Phrase (P)"
+    ],
+    "correct": 2,
+    "explanation": "Does not contain a complete subject–verb pair."
+  },
+  {
+    "id": "eng130-93",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nStudents [who submit their assignments early] may revise them before Friday.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-94",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe books [that contain handwritten notes] belong on the top shelf.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-95",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nMy only brother [who lives in Denver] is visiting this weekend.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-96",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe Pacific Ocean [which covers a vast area] borders California.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-97",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nPlayers [whose uniforms are missing] must report to the coach.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-98",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe essay [that received the highest score] will be displayed.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-99",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe Eiffel Tower [which stands in Paris] attracts many visitors.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-100",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nMrs. Carter [who teaches our English class] organized the contest.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-101",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nAnyone [who needs a ride] should sign the form.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-102",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe paintings [that survived the fire] were restored.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-103",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nEarth [which orbits the sun] has one natural satellite.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-104",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe students [whom the committee selected] received awards.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-105",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nOur school principal [who announced the schedule yesterday] greeted the visitors.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-106",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe jacket [that has a broken zipper] is mine.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-107",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nMount Everest [which lies in the Himalayas] attracts experienced climbers.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-108",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nReaders [who enjoy mysteries] might like this novel.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-109",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nThe packages [that arrived this morning] are on the counter.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 0,
+    "explanation": "Identifies the noun being discussed; do not add commas."
+  },
+  {
+    "id": "eng130-110",
+    "topic": "Relative clauses",
+    "difficulty": "Medium",
+    "text": "Classify the bracketed relative clause:\nWilliam Shakespeare [who wrote many plays] remains widely studied.",
+    "answers": [
+      "Essential — no commas",
+      "Nonessential — set off with commas"
+    ],
+    "correct": 1,
+    "explanation": "Adds extra information; use commas around the clause."
+  },
+  {
+    "id": "eng130-111",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nMara discovers that her closest friend has hidden the map, and she admits, “‘I should have told you sooner’” (41).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 0,
+    "explanation": "A dialogue tag introduces the quotation with a comma."
+  },
+  {
+    "id": "eng130-112",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nMara discovers that her closest friend has hidden the map: “‘I should have told you sooner’” (41).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 2,
+    "explanation": "A complete sentence introduces the quotation with a colon."
+  },
+  {
+    "id": "eng130-113",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nDuring the final rehearsal, the director addresses the nervous cast, and he explains, “‘A mistake does not have to ruin the performance’” (62).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 0,
+    "explanation": "A dialogue tag introduces the quotation with a comma."
+  },
+  {
+    "id": "eng130-114",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nDuring the final rehearsal, the director addresses the nervous cast: “‘A mistake does not have to ruin the performance’” (62).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 2,
+    "explanation": "A complete sentence introduces the quotation with a colon."
+  },
+  {
+    "id": "eng130-115",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nAfter the bridge collapses, the captain turns to his crew, and he orders, “‘Find another way across the river’” (85).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 0,
+    "explanation": "A dialogue tag introduces the quotation with a comma."
+  },
+  {
+    "id": "eng130-116",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nAfter the bridge collapses, the captain turns to his crew: “‘Find another way across the river’” (85).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 2,
+    "explanation": "A complete sentence introduces the quotation with a colon."
+  },
+  {
+    "id": "eng130-117",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nWhen the village runs out of supplies, Lena speaks to the council, and she insists, “‘We cannot abandon our neighbors’” (103).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 0,
+    "explanation": "A dialogue tag introduces the quotation with a comma."
+  },
+  {
+    "id": "eng130-118",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nWhen the village runs out of supplies, Lena speaks to the council: “‘We cannot abandon our neighbors’” (103).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 2,
+    "explanation": "A complete sentence introduces the quotation with a colon."
+  },
+  {
+    "id": "eng130-119",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nBefore leaving the station, Eli makes a promise to his sister, and he says, “‘I will return before winter’” (27).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 0,
+    "explanation": "A dialogue tag introduces the quotation with a comma."
+  },
+  {
+    "id": "eng130-120",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nBefore leaving the station, Eli makes a promise to his sister: “‘I will return before winter’” (27).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 2,
+    "explanation": "A complete sentence introduces the quotation with a colon."
+  },
+  {
+    "id": "eng130-121",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nAt the end of the trial, the witness finally speaks, and she declares, “‘I saw the entire event’” (119).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 0,
+    "explanation": "A dialogue tag introduces the quotation with a comma."
+  },
+  {
+    "id": "eng130-122",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nAt the end of the trial, the witness finally speaks: “‘I saw the entire event’” (119).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 2,
+    "explanation": "A complete sentence introduces the quotation with a colon."
+  },
+  {
+    "id": "eng130-123",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “a promise that could not be broken” (34).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-124",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “the only safe route through the valley” (41).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-125",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “a chance to repair the damage” (48).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-126",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “a reminder of her earlier failure” (55).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-127",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “the beginning of a difficult journey” (62).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-128",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “an unexpected act of kindness” (69).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-129",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “a symbol of the town’s courage” (76).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-130",
+    "topic": "Quotation blending",
+    "difficulty": "Medium",
+    "text": "Identify the blending style:\nThe narrator describes the event as “a decision that changed everything” (83).",
+    "answers": [
+      "Introduce with context and a dialogue tag",
+      "Embedded",
+      "Full sentence of context + a colon"
+    ],
+    "correct": 1,
+    "explanation": "The quotation is integrated into the writer’s sentence."
+  },
+  {
+    "id": "eng130-131",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nMara discovers that her closest friend has hidden the map, and she admits, “‘I should have told you sooner’” (41).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 0,
+    "explanation": "The quotation is integrated with context and a citation."
+  },
+  {
+    "id": "eng130-132",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nMara discovers that her closest friend has hidden the map, and she admits “‘I should have told you sooner’” (41).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 1,
+    "explanation": "A dialogue tag requires a comma before the quotation."
+  },
+  {
+    "id": "eng130-133",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nDuring the final rehearsal, the director addresses the nervous cast, and he explains, “‘A mistake does not have to ruin the performance’” (62).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 0,
+    "explanation": "The quotation is integrated with context and a citation."
+  },
+  {
+    "id": "eng130-134",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nDuring the final rehearsal, the director addresses the nervous cast, and he explains “‘A mistake does not have to ruin the performance’” (62).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 1,
+    "explanation": "A dialogue tag requires a comma before the quotation."
+  },
+  {
+    "id": "eng130-135",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nAfter the bridge collapses, the captain turns to his crew, and he orders, “‘Find another way across the river’” (85).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 0,
+    "explanation": "The quotation is integrated with context and a citation."
+  },
+  {
+    "id": "eng130-136",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nAfter the bridge collapses, the captain turns to his crew, and he orders “‘Find another way across the river’” (85).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 1,
+    "explanation": "A dialogue tag requires a comma before the quotation."
+  },
+  {
+    "id": "eng130-137",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nWhen the village runs out of supplies, Lena speaks to the council, and she insists, “‘We cannot abandon our neighbors’” (103).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 0,
+    "explanation": "The quotation is integrated with context and a citation."
+  },
+  {
+    "id": "eng130-138",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nWhen the village runs out of supplies, Lena speaks to the council, and she insists “‘We cannot abandon our neighbors’” (103).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 1,
+    "explanation": "A dialogue tag requires a comma before the quotation."
+  },
+  {
+    "id": "eng130-139",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nBefore leaving the station, Eli makes a promise to his sister, and he says, “‘I will return before winter’” (27).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 0,
+    "explanation": "The quotation is integrated with context and a citation."
+  },
+  {
+    "id": "eng130-140",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nBefore leaving the station, Eli makes a promise to his sister, and he says “‘I will return before winter’” (27).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 1,
+    "explanation": "A dialogue tag requires a comma before the quotation."
+  },
+  {
+    "id": "eng130-141",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nAt the end of the trial, the witness finally speaks, and she declares, “‘I saw the entire event’” (119).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 0,
+    "explanation": "The quotation is integrated with context and a citation."
+  },
+  {
+    "id": "eng130-142",
+    "topic": "Blending correctness",
+    "difficulty": "Medium",
+    "text": "Is this quotation properly blended?\nAt the end of the trial, the witness finally speaks, and she declares “‘I saw the entire event’” (119).",
+    "answers": [
+      "Properly blended",
+      "Improperly blended"
+    ],
+    "correct": 1,
+    "explanation": "A dialogue tag requires a comma before the quotation."
+  },
+  {
+    "id": "eng130-143",
+    "topic": "MLA",
+    "difficulty": "Easy",
+    "text": "Which date is correctly formatted?",
+    "answers": [
+      "5 March 2026",
+      "March 5, 2026",
+      "2026 March 5",
+      "5, March 2026"
+    ],
+    "correct": 0,
+    "explanation": "Use day month year."
+  },
+  {
+    "id": "eng130-144",
+    "topic": "MLA",
+    "difficulty": "Easy",
+    "text": "Which date is correctly formatted?",
+    "answers": [
+      "October 19, 2025",
+      "2025 October 19",
+      "19, October 2025",
+      "19 October 2025"
+    ],
+    "correct": 3,
+    "explanation": "Use day month year."
+  },
+  {
+    "id": "eng130-145",
+    "topic": "MLA",
+    "difficulty": "Easy",
+    "text": "Which date is correctly formatted?",
+    "answers": [
+      "2027 January 2",
+      "2, January 2027",
+      "2 January 2027",
+      "January 2, 2027"
+    ],
+    "correct": 2,
+    "explanation": "Use day month year."
+  },
+  {
+    "id": "eng130-146",
+    "topic": "MLA",
+    "difficulty": "Easy",
+    "text": "Which date is correctly formatted?",
+    "answers": [
+      "28, February 2026",
+      "28 February 2026",
+      "February 28, 2026",
+      "2026 February 28"
+    ],
+    "correct": 1,
+    "explanation": "Use day month year."
+  },
+  {
+    "id": "eng130-147",
+    "topic": "MLA",
+    "difficulty": "Medium",
+    "text": "Which citation is correct for an essay with multiple sources?",
+    "answers": [
+      "“The room was silent” (Orwell 23).",
+      "“The room was silent.” (Orwell 23)",
+      "“The room was silent” (Orwell, 23).",
+      "“The room was silent” (23 Orwell)."
+    ],
+    "correct": 0,
+    "explanation": "Use author surname and page number, with punctuation after the citation."
+  },
+  {
+    "id": "eng130-148",
+    "topic": "MLA",
+    "difficulty": "Medium",
+    "text": "Which citation is correct for an essay with multiple sources?",
+    "answers": [
+      "“The gate opened slowly.” (Shelley 34)",
+      "“The gate opened slowly” (Shelley, 34).",
+      "“The gate opened slowly” (34 Shelley).",
+      "“The gate opened slowly” (Shelley 34)."
+    ],
+    "correct": 3,
+    "explanation": "Use author surname and page number, with punctuation after the citation."
+  },
+  {
+    "id": "eng130-149",
+    "topic": "MLA",
+    "difficulty": "Medium",
+    "text": "Which citation is correct for an essay with multiple sources?",
+    "answers": [
+      "“The crowd waited outside” (Christie, 45).",
+      "“The crowd waited outside” (45 Christie).",
+      "“The crowd waited outside” (Christie 45).",
+      "“The crowd waited outside.” (Christie 45)"
+    ],
+    "correct": 2,
+    "explanation": "Use author surname and page number, with punctuation after the citation."
+  },
+  {
+    "id": "eng130-150",
+    "topic": "MLA",
+    "difficulty": "Medium",
+    "text": "Which citation is correct for an essay with multiple sources?",
+    "answers": [
+      "“The letter arrived at dawn” (56 Dickens).",
+      "“The letter arrived at dawn” (Dickens 56).",
+      "“The letter arrived at dawn.” (Dickens 56)",
+      "“The letter arrived at dawn” (Dickens, 56)."
+    ],
+    "correct": 1,
+    "explanation": "Use author surname and page number, with punctuation after the citation."
+  },
+  {
+    "id": "eng130-151",
+    "topic": "MLA",
+    "difficulty": "Medium",
+    "text": "Which citation is correct for an essay with multiple sources?",
+    "answers": [
+      "“The road was empty” (Austen 67).",
+      "“The road was empty.” (Austen 67)",
+      "“The road was empty” (Austen, 67).",
+      "“The road was empty” (67 Austen)."
+    ],
+    "correct": 0,
+    "explanation": "Use author surname and page number, with punctuation after the citation."
+  },
+  {
+    "id": "eng130-152",
+    "topic": "MLA",
+    "difficulty": "Medium",
+    "text": "Which citation is correct for an essay with multiple sources?",
+    "answers": [
+      "“The wind grew stronger.” (Bradbury 78)",
+      "“The wind grew stronger” (Bradbury, 78).",
+      "“The wind grew stronger” (78 Bradbury).",
+      "“The wind grew stronger” (Bradbury 78)."
+    ],
+    "correct": 3,
+    "explanation": "Use author surname and page number, with punctuation after the citation."
+  },
+  {
+    "id": "eng130-153",
+    "topic": "Grammar",
+    "difficulty": "Medium",
+    "text": "Which word is a subordinating conjunction?",
+    "answers": [
+      "But",
+      "Although",
+      "And",
+      "Or"
+    ],
+    "correct": 1,
+    "explanation": "Although introduces a dependent clause."
+  },
+  {
+    "id": "eng130-154",
+    "topic": "Grammar",
+    "difficulty": "Medium",
+    "text": "Which word is a relative pronoun?",
+    "answers": [
+      "Because",
+      "Until",
+      "Whose",
+      "While"
+    ],
+    "correct": 2,
+    "explanation": "Whose is a relative pronoun."
+  },
+  {
+    "id": "eng130-155",
+    "topic": "Grammar",
+    "difficulty": "Medium",
+    "text": "Which sentence contains a dependent clause?",
+    "answers": [
+      "The team won.",
+      "The team won because it practiced.",
+      "The team won and celebrated.",
+      "The team celebrated."
+    ],
+    "correct": 1,
+    "explanation": "Because it practiced cannot stand alone."
+  },
+  {
+    "id": "eng130-156",
+    "topic": "Grammar",
+    "difficulty": "Medium",
+    "text": "Which is a complete sentence?",
+    "answers": [
+      "Although the storm ended",
+      "During the storm",
+      "The storm ended at noon.",
+      "Waiting for the storm to end"
+    ],
+    "correct": 2,
+    "explanation": "It has a subject, verb, and complete thought."
+  },
+  {
+    "id": "eng130-157",
+    "topic": "Grammar",
+    "difficulty": "Medium",
+    "text": "Which sentence correctly punctuates the nonessential clause?",
+    "answers": [
+      "My only sister who lives in Boston is visiting.",
+      "My only sister, who lives in Boston, is visiting.",
+      "My only sister who lives in Boston, is visiting.",
+      "My only sister, who lives in Boston is visiting."
+    ],
+    "correct": 1,
+    "explanation": "Use commas on both sides of a nonessential clause."
+  },
+  {
+    "id": "eng130-158",
+    "topic": "Grammar",
+    "difficulty": "Medium",
+    "text": "Which sentence correctly punctuates the essential clause?",
+    "answers": [
+      "Students, who finish early, may leave.",
+      "Students who finish early may leave.",
+      "Students who finish early, may leave.",
+      "Students, who finish early may leave."
+    ],
+    "correct": 1,
+    "explanation": "The clause identifies which students may leave."
+  },
+  {
+    "id": "eng130-159",
+    "topic": "Claim, evidence, reasoning",
+    "difficulty": "Medium",
+    "text": "Which is the strongest claim about perseverance?",
+    "answers": [
+      "The character faces problems.",
+      "The book has an ending.",
+      "Perseverance allows the character to overcome setbacks and gain confidence.",
+      "There are many chapters."
+    ],
+    "correct": 2,
+    "explanation": "A strong claim is specific and arguable."
+  },
+  {
+    "id": "eng130-160",
+    "topic": "Claim, evidence, reasoning",
+    "difficulty": "Medium",
+    "text": "Which evidence best supports a claim that a character is loyal?",
+    "answers": [
+      "The character wears a blue coat.",
+      "The character stays to help a friend despite danger.",
+      "The setting is a small town.",
+      "The story begins in winter."
+    ],
+    "correct": 1,
+    "explanation": "The action directly demonstrates loyalty."
+  },
+  {
+    "id": "eng130-161",
+    "topic": "Claim, evidence, reasoning",
+    "difficulty": "Medium",
+    "text": "Which sentence provides reasoning?",
+    "answers": [
+      "The author writes, ‘She stayed’ (42).",
+      "The story takes place at night.",
+      "Her decision to stay despite the danger demonstrates loyalty to her friend.",
+      "The character is named Maya."
+    ],
+    "correct": 2,
+    "explanation": "Reasoning explains how evidence supports a claim."
   }
 ];
 export type Save={version:1;rewardLevel?:number;land?:number;decor?:{x:number;y:number;kind:string}[];subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];lastSaved:number};
