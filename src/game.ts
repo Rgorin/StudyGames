@@ -2094,7 +2094,7 @@ export const QUESTIONS:Question[]=[
     "explanation": "Reasoning explains how evidence supports a claim."
   }
 ];
-export type SpaceProgress={coins:number;best:number;checkpoint:number;skin:string;owned:string[];runs:number;hits:number;cleared:number;pending?:string};
+export type SpaceProgress={original?:Record<string,unknown>;coins:number;best:number;checkpoint:number;skin:string;owned:string[];runs:number;hits:number;cleared:number;pending?:string};
 export const freshSpace=():SpaceProgress=>({coins:0,best:0,checkpoint:0,skin:'scholar',owned:['scholar'],runs:0,hits:0,cleared:0});
 export type Save={space?:SpaceProgress;version:1;library?:Library;visits?:number;rewardLevel?:number;land?:number;decor?:{x:number;y:number;kind:string}[];subject:Subject;coins:number;xp:number;answered:number;correct:number;streak:number;buildings:Record<BuildingId,number>;staff:Record<StaffId,number>;unlocked:string[];questionHistory:string[];learning?:Record<string,{missed:boolean;last:number}>;lastSaved:number};
 export function freshSave():Save {return {version:1,space:freshSpace(),library:starter(),rewardLevel:0,land:0,decor:[],subject:"english",coins:180,xp:0,answered:0,correct:0,streak:0,buildings:{desk:1,shelf:0,reading:0,archive:0,printing:0,wing:0},staff:{librarian:0,assistant:0,editor:0,archivist:0},unlocked:["english"],questionHistory:[],lastSaved:Date.now()};}
