@@ -1,86 +1,58 @@
 # StudyGames — The Grand Library
 
-A top-down, pixel-art English learning tycoon. **English is the only world.** The library earns coins from rooms and employees; answering exam-review questions earns extra coins and XP.
+A top-down library tycoon where answering ENG130 English review questions funds rooms, furniture, staff, and upgrades. The game has 161 built-in questions and can load questions from Google Sheets.
 
-## Play
+## Save your progress — cloud profiles
 
-- Answer ENG130 final-review multiple-choice questions in a **full-window, large-format Study Center**.
-- Upgrade six library rooms, hire four types of staff, and watch the pixel-art library grow.
-- Correct answers earn coins and XP. A streak earns additional coins.
-- The game includes 56 built-in questions and works even if the Sheet connection is not configured.
-- Coins, achievements, staff and question history currently save only to the browser's localStorage.
+The **Save your progress** button in the top bar opens **Open a profile** or **Create a profile**. Creation requires a 2–32 character profile name and an available, globally unique **8-digit numeric PIN**. The form checks PIN availability automatically when 8 digits are entered.
 
-## Google Sheets database
+- **Create profile:** uploads the current browser's game to Google Sheets and creates a secure login session.
+- **Open profile:** enter the exact profile name and PIN on any device; loads saved coins, XP, rooms, upgrades, staff, study history and **New / Seen before / Previously missed** states.
+- **Welcome banner:** the top bar shows the active profile, plus cloud saved/saving/offline/conflict status.
+- **Automatic cloud saves:** on game actions and periodically; local backup remains in the current browser.
+- **Conflict handling:** if another device saved a newer revision, this device stops uploading rather than silently overwriting. Open the profile menu and select **Reload cloud save**.
+- **Sign out:** ends the current session and starts a new local guest game on that device.
 
-The Google Sheet **StudyGames Database** contains these tabs:
-- **Questions** — live quiz bank; edit question, options, correct answer, explanation and enabled flag.
-- **Buildings, Staff** — reference data for library costs and passive income.
-- **Players, GameSaves, AnswerLog** — reserved tables for a future authenticated account/save backend.
-- **Config** — connection/schema information.
-- **Setup** — connection checklist.
+**IMPORTANT:** the profile service is implemented in code, but **does not work until you publish the Google Apps Script and configure the Vercel environment variable** below. Without those steps, the game stays in guest/local-only mode. No profiles have been created.
 
-**Current integration:** Vercel reads the **Questions** tab via a read-only Google Apps Script web app. Changes in Questions appear on the site after a short cache period or refresh. Building/staff configuration and progress are still implemented in the app; these other tabs are not synchronized yet.
+### Connect your existing StudyGames Database
 
-### Step 1 — Create the read-only Google Apps Script endpoint
+Spreadsheet: https://docs.google.com/spreadsheets/d/1wapyKMdMsJfMON22GdYltHOJ23T88ckgwVYEKCTQyN0/edit
 
-1. Open the **StudyGames Database** Google Sheet.
-2. In the Google Sheets menu, choose **Extensions → Apps Script**.
-3. Delete the initial code and paste:
+1. Open that spreadsheet, then **Extensions → Apps Script**.
+2. Replace the entire previous script (including the old read-only question script) with **[google-apps-script/Code.gs](./google-apps-script/Code.gs)** from this repository. Do not paste only the new account functions: it also contains the question endpoint.
+3. Click **Save**. Choose **Deploy → Manage deployments → Edit → New version** if you already deployed the old questions script; otherwise choose **Deploy → New deployment → Web app**.
+4. Set **Execute as: Me** and **Who has access: Anyone**, then authorize and deploy.
+5. Copy the Web app URL ending in **/exec**.
+6. In Vercel, open the project that actually serves StudyGames. Go to **Settings → Environment Variables**. Add or update `STUDYGAMES_SHEET_API_URL` with the `/exec` URL. Select **Production** and any other environment where profiles should work.
+7. **Redeploy the current main branch** (or trigger a fresh deployment after adding the variable).
+8. Verify the site: open **Save your progress → Create a profile**, enter a name and 8-digit PIN, wait for **This PIN is available**, and save. On another browser/device, choose **Open a profile** and enter the same credentials. You should see the same game and previously-missed question statuses.
 
-```javascript
-function doGet() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Questions");
-  if (!sheet) throw new Error("Questions tab not found");
-  const rows = sheet.getDataRange().getValues().slice(1);
-  const questions = rows
-    .filter(row => String(row[0]).trim() && String(row[11]).toUpperCase() === "TRUE")
-    .map(row => {
-      const answers = [row[5], row[6], row[7], row[8]]
-        .map(value => String(value).trim())
-        .filter(Boolean);
-      const correct = "ABCD".indexOf(String(row[9]).trim().toUpperCase());
-      return {
-        id: String(row[0]).trim(),
-        topic: String(row[2]).trim() || "English",
-        difficulty: ["Easy", "Medium", "Hard"].includes(String(row[3])) ? String(row[3]) : "Medium",
-        text: String(row[4]),
-        answers: answers,
-        correct: correct,
-        explanation: String(row[10])
-      };
-    })
-    .filter(q => q.text && q.answers.length >= 2 && q.correct >= 0 && q.correct < q.answers.length);
-  return ContentService.createTextOutput(JSON.stringify({ questions: questions }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-```
+If you deployed before, Google Apps Script requires **a new deployment version when you change the script**. Merely pressing Save in the editor does not update the deployed `/exec` web app.
 
-4. Save as **StudyGames Questions API**.
-5. Click **Deploy → New deployment**. Select **Web app**.
-6. Set **Execute as: Me**, and **Who has access: Anyone**.
-7. Click **Deploy**, authorize your own script, and copy the **Web app URL**, which ends in `/exec`.
+### Data and security
 
-**Privacy note:** This endpoint makes enabled quiz questions and their correct answers accessible to anyone with the web app link. It **does not publish your whole spreadsheet** or any game-save/player data. Do not add private fields to the Questions tab.
-
-### Step 2 — Connect Vercel
-
-1. In [Vercel](https://vercel.com/dashboard), open the **StudyGames** project linked to `Rgorin/StudyGames`. If there isn't one, import the GitHub repository and choose **Vite** (build `npm run build`, output `dist`).
-2. Open **Settings → Environment Variables**.
-3. Create a production environment variable named `STUDYGAMES_SHEET_API_URL`. Paste the Apps Script `/exec` URL as its value.
-4. Redeploy the latest commit from the **main** branch (or trigger another push).
-5. Open `https://YOUR-VERCEL-SITE/api/questions` and confirm you see a JSON object containing `questions`. Then open the game, click **Answer Questions**, and confirm the source says **Google Sheets**.
-
-When you edit the spreadsheet, refresh the game after a few minutes to see updates (the endpoint is cached for about 2 minutes).
+- The spreadsheet stays **private**. Only the Apps Script Web app executes with the owner's Google Sheets privileges. Do **not** publish the spreadsheet itself.
+- PINs are **never stored in plain text**. The script uses salted HMAC-SHA256 hashes and a secret pepper stored in **Apps Script Properties**. The deterministic, keyed PIN lookup hash is used for global PIN availability.
+- The sessions tab stores **token hashes**, never the raw bearer tokens. Sessions expire after 30 days. Do not share login PINs or session tokens.
+- Login attempts are rate-limited per profile name. An 8-digit PIN is required. This is a **simple name + PIN system**, not the security of a full email/SSO identity provider; **there is no automated PIN recovery**.
+- Anyone who can **edit the spreadsheet or bound Apps Script** may be able to inspect or change account data. Share editing access only with trusted administrators.
+- The API proxy is **`/api/profile`** and is POST-only. Browser code does not directly call the Apps Script Web app URL. No admin secret belongs in frontend code.
+- Google Sheets is not a high-traffic transactional database. This is suitable for a small private study game, not large-scale public sign-ups.
+- **Players** stores display names and PIN hashes, **Sessions** stores session-token hashes, **GameSaves** stores the complete game save with **Learning JSON** for question statuses, and **Questions** stores editable question content. **AnswerLog** remains available but is not populated by this implementation.
 
 ### Troubleshooting
 
-- `/api/questions` returns 503: the environment variable is missing; add it and redeploy.
-- Returns 502: verify the Apps Script deployment has **Anyone** access, deploy the latest script version, and open the `/exec` URL yourself to inspect the JSON.
-- The study screen says **Built-in**: the connection failed or isn't configured. The offline questions still work.
-- Local development through `vite` doesn't run Vercel functions; use the Vercel deployment to test the integration.
-- Do **not** put Google service-account keys, edit credentials, or a Sheets write token in browser JavaScript.
+- The profile form says **Cloud profiles are not connected**: check that `STUDYGAMES_SHEET_API_URL` is present in the serving Vercel project and redeploy.
+- Profile form says **Cloud connection unavailable**: verify the Apps Script deployment is the newest version, uses **Anyone** access, and opens its `/exec` URL without asking a visitor to sign in.
+- Questions remain on **Built-in**: `/api/questions` could not reach or parse the deployed Google Sheets endpoint; the built-in questions still work offline.
+- The profile says **Sync conflict**: another device changed the profile. Reload the newer cloud save rather than overwriting it.
+- The profile says **PIN unavailable**: select another unused PIN. The profile name must also be unique.
+- Apps Script is inaccessible from the Vercel project or the connected account lacks permission: you must configure the deployment from the account with access to the project.
+- Local Vite dev server (`npm run dev`) does not execute the serverless `/api/profile` or `/api/questions` functions; use the deployed Vercel site to test.
+- Do not upload or commit live PINs, bearer session tokens, Google service-account keys, or edit credentials.
 
-## Local development
+## Play and development
 
 ```bash
 npm install
@@ -88,4 +60,6 @@ npm run dev
 npm run build
 ```
 
-This application uses Vite, React, TypeScript, Canvas 2D and browser localStorage. **Account-based saves, cross-device progress, and full sheet-controlled economic balancing still require a separately secured backend.**
+Use the **Learn Mode** to answer questions indefinitely. New, seen, and previously missed questions are selected adaptively; questions answered correctly clear their missed status. The new room/furniture map has upgradable items, a small employee and visitor simulation, and rewards tied to studying.
+
+Your progress is always saved locally by default. After a configured profile is created or opened, the cloud save becomes authoritative on that browser. Switching devices while both tabs are active may trigger a revision conflict by design.
