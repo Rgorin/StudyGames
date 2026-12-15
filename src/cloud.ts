@@ -1,0 +1,112 @@
+import {useEffect,useRef,useState,type Dispatch,type SetStateAction} from "react";
+import {freshSave,type Save} from "./game";
+export type Session={id:string;name:string;token:string};
+export type SyncStatus="local"|"connecting"|"saved"|"saving"|"offline"|"conflict";
+type Reply={ok:boolean;error?:string;id?:string;name?:string;token?:string;save?:Save;revision?:number;available?:boolean};
+export const errorMessage=(code?:string)=>({
+not_configured:"Cloud profiles are not connected to Google Sheets yet. Check the setup instructions.",
+service_unavailable:"Cloud connection unavailable. Your game still saves on this device.",
+invalid_request:"Invalid request. Please try again.",
+invalid_profile:"Use a 2–32 character name and an 8-digit PIN.",
+invalid_pin:"Enter exactly 8 numbers.",
+name_taken:"That profile name is already in use.",
+pin_taken:"That PIN is already taken. Choose another.",
+invalid_credentials:"Name or PIN is incorrect.",
+try_later:"Too many attempts. Try again in 15 minutes.",
+session_expired:"Your session expired. Open your profile again.",
+conflict:"Your progress changed on another device. Reload the cloud save before continuing.",
+server_error:"The profile service encountered a problem.",
+invalid_save:"This save couldn't be uploaded.",
+payload_too_large:"Your save is too large to sync.",
+missing_save:"The profile does not have a readable game save."
+} as Record<string,string>)[code||""]||"Couldn't connect to your profile.";
+export async function profileRequest(payload:Record<string,unknown>):Promise<Reply>{
+ const response=await fetch("/api/profile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});
+ let data:Reply;
+ try{data=await response.json();}
+ catch{throw Error("service_unavailable");}
+ if(!response.ok)throw Error(data.error||"service_unavailable");
+ return data;
+}
+const SESSION_KEY="studygames-profile-session";
+function storedSession():Session|null{try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");return s&&typeof s.id==="string"&&typeof s.name==="string"&&typeof s.token==="string"?s:null}catch{return null}}
+export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>){
+ const [session,setSession]=useState<Session|null>(storedSession);
+ const [status,setStatus]=useState<SyncStatus>(session?"connecting":"local");
+ const sessionRef=useRef(session),saveRef=useRef(save),ready=useRef(false),inFlight=useRef(false),revision=useRef(0),lastSent=useRef("");
+ saveRef.current=save;sessionRef.current=session;
+ const adopt=(data:Reply)=>{
+  if(!data.ok||!data.id||!data.name||!data.token||!data.save||!Number.isInteger(data.revision))throw Error(data.error||"server_error");
+  const s:Session={id:data.id,name:data.name,token:data.token};
+  localStorage.setItem(SESSION_KEY,JSON.stringify(s));
+  sessionRef.current=s;ready.current=true;revision.current=data.revision!;
+  lastSent.current=JSON.stringify(data.save);saveRef.current=data.save;
+  setSession(s);setSave(data.save);setStatus("saved");
+ };
+ const resume=async()=>{
+  const s=sessionRef.current;if(!s)return;
+  ready.current=false;setStatus("connecting");
+  try{
+   const data=await profileRequest({action:"resume",token:s.token});
+   if(!data.ok)throw Error(data.error||"server_error");
+   if(sessionRef.current?.token!==s.token)return;
+   adopt({...data,token:s.token});
+  }catch(err){
+   if(sessionRef.current?.token!==s.token)return;
+   if(err instanceof Error&&err.message==="session_expired"){
+    localStorage.removeItem(SESSION_KEY);sessionRef.current=null;setSession(null);setStatus("local");
+   }else setStatus("offline");
+  }
+ };
+ useEffect(()=>{if(sessionRef.current)void resume();},[]);
+ const create=async(name:string,pin:string)=>{
+  const data=await profileRequest({action:"create",name,pin,save:saveRef.current});
+  if(!data.ok)throw Error(data.error||"server_error");
+  adopt(data);
+  return data.name||name;
+ };
+ const login=async(name:string,pin:string)=>{
+  const data=await profileRequest({action:"login",name,pin});
+  if(!data.ok)throw Error(data.error||"server_error");
+  adopt(data);
+  return data.name||name;
+ };
+ const sync=async()=>{
+  const s=sessionRef.current;
+  if(!s||!ready.current||inFlight.current)return;
+  const snapshot=JSON.stringify(saveRef.current);
+  if(snapshot===lastSent.current)return;
+  inFlight.current=true;setStatus("saving");
+  try{
+   const data=await profileRequest({action:"save",token:s.token,revision:revision.current,save:saveRef.current});
+   if(sessionRef.current?.token!==s.token)return;
+   if(!data.ok){
+    if(data.error==="conflict"){ready.current=false;setStatus("conflict");return;}
+    throw Error(data.error||"server_error");
+   }
+   if(!Number.isInteger(data.revision))throw Error("server_error");
+   revision.current=data.revision!;lastSent.current=snapshot;setStatus("saved");
+  }catch{
+   if(sessionRef.current?.token===s.token)setStatus("offline");
+  }finally{inFlight.current=false;}
+ };
+ useEffect(()=>{
+  const id=window.setInterval(()=>{void sync()},30000);
+  const onHide=()=>{if(document.visibilityState==="hidden")void sync()};
+  document.addEventListener("visibilitychange",onHide);
+  return()=>{clearInterval(id);document.removeEventListener("visibilitychange",onHide)};
+ },[]);
+ useEffect(()=>{
+  if(!ready.current)return;
+  const id=window.setTimeout(()=>{void sync()},1300);
+  return()=>clearTimeout(id);
+ },[save.answered,save.library,save.staff,save.buildings,save.rewardLevel,save.learning]);
+ const logout=async()=>{
+  const s=sessionRef.current;
+  if(s){await sync();try{await profileRequest({action:"logout",token:s.token})}catch{}}
+  ready.current=false;sessionRef.current=null;revision.current=0;lastSent.current="";
+  localStorage.removeItem(SESSION_KEY);localStorage.removeItem("studyworlds-save-v1");
+  setSession(null);setStatus("local");setSave(freshSave());
+ };
+ return {session,status,create,login,logout,resume,sync};
+}
