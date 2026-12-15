@@ -46,7 +46,7 @@ function _sessionToken(id){
 function _validateSave(value){
  if(!value||typeof value!=="object"||Array.isArray(value)||value.version!==1)return null;
  const packed=JSON.stringify(value);
- if(packed.length>180000||packed.length<20||!Number.isFinite(value.coins)||value.coins<0||value.coins>1e15)return null;
+ if(packed.length>45000||packed.length<20||!Number.isFinite(value.coins)||value.coins<0||value.coins>1e15)return null;
  if(!value.learning||typeof value.learning!=="object")value.learning={};
  return value;
 }
