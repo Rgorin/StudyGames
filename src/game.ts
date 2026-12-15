@@ -303,7 +303,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Although is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-23",
@@ -394,7 +394,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "While is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-30",
@@ -407,7 +407,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "When is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-31",
@@ -906,7 +906,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Although is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-70",
@@ -919,7 +919,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Because is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-71",
@@ -932,7 +932,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "While is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-72",
@@ -945,7 +945,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "When is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-73",
@@ -958,7 +958,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "If is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-74",
@@ -971,7 +971,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Before is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-75",
@@ -984,7 +984,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Since is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-76",
@@ -997,7 +997,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Until is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-77",
@@ -1010,7 +1010,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "As is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-78",
@@ -1023,7 +1023,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "After is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-79",
@@ -1036,7 +1036,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Although is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-80",
@@ -1049,7 +1049,7 @@ export const QUESTIONS:Question[]=[
       "Phrase (P)"
     ],
     "correct": 1,
-    "explanation": "Contains a subject and verb but cannot stand alone."
+    "explanation": "Because is an AAAWWUBBIS subordinating conjunction. The clause has a subject and verb but cannot stand alone."
   },
   {
     "id": "eng130-81",
