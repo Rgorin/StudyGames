@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react";
 import {adaptiveQuestion,shuffleQuestion,learnStatus,type Save,type Question} from "./game";
 export default function SpaceGame({save,bank,onAnswer,onExit}:{save:Save;bank:Question[];onAnswer:(q:Question,i:number)=>void;onExit:()=>void}){
-const frame=useRef<HTMLIFrameElement>(null),[challenge,setChallenge]=useState<{q:Question;reason:string}|null>(null),[choice,setChoice]=useState<number|null>(null),last=useRef<string>(),latest=useRef({save,bank});latest.current={save,bank};
+const frame=useRef<HTMLIFrameElement>(null),[challenge,setChallenge]=useState<{q:Question;reason:string}|null>(null),[choice,setChoice]=useState<number|null>(null),last=useRef<string|undefined>(undefined),latest=useRef({save,bank});latest.current={save,bank};
 useEffect(()=>{const listener=(e:MessageEvent)=>{if(e.origin!==location.origin||e.source!==frame.current?.contentWindow||e.data?.type!=="space-challenge")return;const q=shuffleQuestion(adaptiveQuestion(latest.current.save,last.current,latest.current.bank));last.current=q.id;setChoice(null);setChallenge({q,reason:String(e.data.reason||"Checkpoint recovery")})};window.addEventListener("message",listener);return()=>window.removeEventListener("message",listener)},[]);
 const answer=(i:number)=>{if(!challenge||choice!==null)return;setChoice(i);onAnswer(challenge.q,i)};
 const resume=()=>{if(!challenge||choice===null)return;frame.current?.contentWindow?.postMessage({type:"space-resume",correct:choice===challenge.q.correct},location.origin);setChallenge(null);setChoice(null);frame.current?.focus()};
