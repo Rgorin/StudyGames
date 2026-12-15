@@ -1,0 +1,34 @@
+export type Room={id:string;name:string;x:number;y:number;w:number;h:number;cost:number;floor:string;requires?:string};
+export const ROOMS:Room[]=[
+{id:"reception",name:"Reception",x:12,y:21,w:10,h:7,cost:0,floor:"#d8bc91"},
+{id:"collection",name:"Book Collection",x:2,y:12,w:9,h:8,cost:500,floor:"#c9aa83",requires:"reception"},
+{id:"study",name:"Study Rooms",x:23,y:12,w:9,h:8,cost:1200,floor:"#b9c5a3",requires:"collection"},
+{id:"writing",name:"Writing Center",x:2,y:21,w:9,h:7,cost:2500,floor:"#c2b5cb",requires:"study"},
+{id:"cafe",name:"Library Café",x:23,y:21,w:9,h:7,cost:4000,floor:"#d8b59b",requires:"writing"},
+{id:"store",name:"Bookstore",x:2,y:3,w:9,h:8,cost:7500,floor:"#d6b47d",requires:"cafe"},
+{id:"archive",name:"Rare Archives",x:23,y:3,w:9,h:8,cost:15000,floor:"#b9a5b9",requires:"store"},
+{id:"research",name:"Research Lab",x:12,y:3,w:10,h:8,cost:30000,floor:"#a6c2c7",requires:"archive"},
+{id:"hall",name:"Grand Hall",x:12,y:12,w:10,h:8,cost:75000,floor:"#d8c795",requires:"research"}];
+export type Item={id:string;name:string;room:string;cost:number;w:number;h:number;income:number;bonus:number;style:string};
+export const ITEMS:Item[]=[];
+const add=(room:string,items:[string,string,number,number,number,number,number,string][])=>items.forEach(([id,name,cost,w,h,income,bonus,style])=>ITEMS.push({id,name,room,cost,w,h,income,bonus,style}));
+add("reception",[["desk","Reception desk",100,2,1,3,0,"desk"],["terminal","Checkout computer",220,1,1,6,0,"computer"],["return","Return bin",150,1,1,4,0,"box"],["chair","Waiting chair",70,1,1,0,.01,"chair"]]);
+add("collection",[["shelf","Bookshelf",180,2,1,5,0,"shelf"],["cart","Book cart",140,1,1,4,0,"box"],["display","Book display",300,2,1,9,0,"shelf"],["catalog","Catalog computer",350,1,1,12,0,"computer"]]);
+add("study",[["studyDesk","Study desk",250,2,1,0,.05,"desk"],["flash","Flashcard station",450,1,1,0,.1,"computer"],["tutor","Tutoring table",800,2,2,0,.15,"table"],["lamp","Reading lamp",100,1,1,0,.02,"plant"]]);
+add("writing",[["writer","Writing desk",500,2,1,0,.12,"desk"],["printer","Printer",600,1,1,15,0,"computer"],["editor","Editing station",900,2,1,0,.2,"computer"]]);
+add("cafe",[["coffee","Coffee machine",650,1,1,24,0,"computer"],["counter","Service counter",500,2,1,18,0,"desk"],["table","Café table",300,2,2,10,0,"table"],["pastry","Pastry display",800,2,1,30,0,"box"]]);
+add("store",[["register","Cash register",1000,1,1,45,0,"computer"],["rack","Merchandise rack",850,2,1,35,0,"shelf"],["sales","Book display",1200,2,1,55,0,"shelf"]]);
+add("archive",[["rare","Rare book cabinet",1800,2,1,0,.25,"shelf"],["manuscript","Manuscript table",2200,2,2,0,.3,"table"],["case","Display case",1500,2,1,65,0,"box"]]);
+add("research",[["researchPC","Research computer",3500,2,1,0,.4,"computer"],["server","Digital archive",4500,1,2,100,.2,"computer"],["analysis","Analysis desk",5000,2,1,0,.5,"desk"]]);
+add("hall",[["grand","Grand bookshelf",8000,3,1,200,.25,"shelf"],["statue","Statue",3000,1,1,0,.1,"plant"],["stage","Presentation stage",10000,3,2,300,.3,"table"]]);
+add("*",[["plant","Potted plant",90,1,1,0,.01,"plant"],["bench","Bench",160,2,1,0,.02,"chair"],["rug","Rug",120,2,2,0,.01,"rug"]]);
+export type Furniture={uid:string;kind:string;x:number;y:number;level:number;rot:boolean};
+export type Library={rooms:string[];items:Furniture[]};
+export const starter=():Library=>({rooms:["reception"],items:[{uid:"starter",kind:"desk",x:14,y:23,level:1,rot:false}]});
+export const itemDef=(f:Furniture)=>ITEMS.find(i=>i.id===f.kind)!;
+export const size=(f:Furniture)=>{const d=itemDef(f);return f.rot?[d.h,d.w]:[d.w,d.h]};
+export const upgradeCost=(f:Furniture)=>Math.round(itemDef(f).cost*Math.pow(1.8,f.level));
+export const roomAt=(x:number,y:number)=>ROOMS.find(r=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h);
+export function canPlace(l:Library,f:Furniture){const d=itemDef(f);if(!d)return false;const [w,h]=size(f),r=roomAt(f.x,f.y);if(!r||!l.rooms.includes(r.id)||(d.room!=="*"&&d.room!==r.id))return false;if(f.x<r.x+1||f.y<r.y+1||f.x+w>r.x+r.w-1||f.y+h>r.y+r.h-1)return false;const aisle=r.x+Math.floor(r.w/2);if(f.x<=aisle&&f.x+w>aisle)return false;return !l.items.some(o=>{if(o.uid===f.uid)return false;const [ow,oh]=size(o);return f.x<o.x+ow&&f.x+w>o.x&&f.y<o.y+oh&&f.y+h>o.y});}
+export const furnitureIncome=(l:Library)=>l.items.reduce((n,f)=>n+itemDef(f).income*Math.pow(1.7,f.level-1),0)/60;
+export const furnitureBonus=(l:Library)=>l.items.reduce((n,f)=>n+itemDef(f).bonus*f.level,0);
