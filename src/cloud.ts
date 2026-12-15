@@ -22,7 +22,7 @@ missing_save:"The profile does not have a readable game save.",
 unsynced_changes:"Your latest changes could not be saved. Reconnect before switching profiles or signing out."
 } as Record<string,string>)[code||""]||"Couldn't connect to your profile.";
 export async function profileRequest(payload:Record<string,unknown>):Promise<Reply>{
- const response=await fetch("/api/profile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});
+ const response=await fetch("/api/profile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store",keepalive:JSON.stringify(payload).length<60000});
  let data:Reply;
  try{data=await response.json();}
  catch{throw Error("service_unavailable");}
@@ -30,6 +30,8 @@ export async function profileRequest(payload:Record<string,unknown>):Promise<Rep
  return data;
 }
 const SESSION_KEY="studygames-profile-session";
+const SYNC_KEY="studygames-sync-checkpoint";
+function checkpoint(id:string,revision:number,snapshot:string){try{localStorage.setItem(SYNC_KEY,JSON.stringify({id,revision,snapshot}))}catch{}}
 function storedSession():Session|null{try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");return s&&typeof s.id==="string"&&typeof s.name==="string"&&typeof s.token==="string"?s:null}catch{return null}}
 export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>){
  const [session,setSession]=useState<Session|null>(storedSession);
@@ -41,7 +43,7 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
   const s:Session={id:data.id,name:data.name,token:data.token};
   localStorage.setItem(SESSION_KEY,JSON.stringify(s));
   sessionRef.current=s;ready.current=true;revision.current=data.revision!;
-  lastSent.current=JSON.stringify(data.save);saveRef.current=data.save;
+  lastSent.current=JSON.stringify(data.save);checkpoint(s.id,revision.current,lastSent.current);saveRef.current=data.save;
   setSession(s);setSave(data.save);setStatus("saved");
  };
  const resume=async():Promise<boolean>=>{
@@ -51,6 +53,8 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
    const data=await profileRequest({action:"resume",token:s.token});
    if(!data.ok)throw Error(data.error||"server_error");
    if(sessionRef.current?.token!==s.token)return false;
+   let cached:any=null;try{cached=JSON.parse(localStorage.getItem(SYNC_KEY)||"null")}catch{}
+   if(cached?.id===s.id&&cached.revision===data.revision&&data.save){revision.current=data.revision!;lastSent.current=cached.snapshot;ready.current=true;setStatus("saving");return sync();}
    adopt({...data,token:s.token});return true;
   }catch(err){
    if(sessionRef.current?.token!==s.token)return false;
@@ -87,17 +91,21 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
     throw Error(data.error||"server_error");
    }
    if(!Number.isInteger(data.revision))throw Error("server_error");
-   revision.current=data.revision!;lastSent.current=snapshot;setStatus("saved");return true;
+   revision.current=data.revision!;lastSent.current=snapshot;checkpoint(s.id,revision.current,snapshot);setStatus("saved");return true;
   }catch{
    if(sessionRef.current?.token===s.token)setStatus("offline");
    return false;
   }finally{inFlight.current=false;}
  };
  useEffect(()=>{
-  const id=window.setInterval(()=>{void sync()},30000);
+  const id=window.setInterval(()=>{void sync()},10000);
+  const online=()=>{if(ready.current)void sync();else if(sessionRef.current)void resume()};
+  window.addEventListener("online",online);
+  window.addEventListener("pagehide",onExit);
+  function onExit(){void sync()}
   const onHide=()=>{if(document.visibilityState==="hidden")void sync()};
   document.addEventListener("visibilitychange",onHide);
-  return()=>{clearInterval(id);document.removeEventListener("visibilitychange",onHide)};
+  return()=>{clearInterval(id);window.removeEventListener("online",online);window.removeEventListener("pagehide",onExit);document.removeEventListener("visibilitychange",onHide)};
  },[]);
  useEffect(()=>{
   if(!ready.current)return;
@@ -111,7 +119,7 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
    inFlight.current=true;
    try{const d=await profileRequest({action:"save",token:s.token,revision:revision.current,save:fresh});
     if(!d.ok){if(d.error==="conflict"){ready.current=false;setStatus("conflict")}throw Error(d.error||"server_error")}
-    if(!Number.isInteger(d.revision))throw Error("server_error");revision.current=d.revision!;lastSent.current=JSON.stringify(fresh);setStatus("saved");
+    if(!Number.isInteger(d.revision))throw Error("server_error");revision.current=d.revision!;lastSent.current=JSON.stringify(fresh);checkpoint(s.id,revision.current,lastSent.current);setStatus("saved");
    }finally{inFlight.current=false;}
   }
   saveRef.current=fresh;setSave(fresh);
@@ -121,7 +129,7 @@ export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>
   if(s){if(!(await sync()))throw Error("unsynced_changes");
    const reply=await profileRequest({action:"logout",token:s.token});if(!reply.ok)throw Error(reply.error||"service_unavailable");}
   ready.current=false;sessionRef.current=null;revision.current=0;lastSent.current="";
-  localStorage.removeItem(SESSION_KEY);localStorage.removeItem("studyworlds-save-v1");
+  localStorage.removeItem(SESSION_KEY);localStorage.removeItem(SYNC_KEY);localStorage.removeItem("studyworlds-save-v1");
   setSession(null);setStatus("local");setSave(freshSave());
  };
  return {session,status,create,login,logout,resume,sync,retry,reset};
