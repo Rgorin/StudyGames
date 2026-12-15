@@ -1,4 +1,4 @@
-export type Subject = "english" | "math" | "science" | "history";
+export type Subject = "english";
 export type BuildingId = "desk" | "shelf" | "reading" | "archive" | "printing" | "wing";
 export type StaffId = "librarian" | "assistant" | "editor" | "archivist";
 export type Building = { id: BuildingId; name: string; emoji: string; description: string; base: number; income: number; max: number; x: number; y: number; w: number; h: number; color: string; requires?: BuildingId };
@@ -744,5 +744,4 @@ export function freshSave():Save {return {version:1,subject:"english",coins:180,
 export function loadSave():Save {try{const raw=localStorage.getItem("studyworlds-save-v1");if(!raw)return freshSave();const v=JSON.parse(raw);if(v?.version!==1||typeof v.coins!=="number")return freshSave();const starter=freshSave();return {...starter,...v,buildings:{...starter.buildings,...v.buildings},staff:{...starter.staff,...v.staff},lastSaved:Date.now()};}catch{return freshSave();}}
 export function rate(s:Save){return BUILDINGS.reduce((a,b)=>a+(s.buildings[b.id]||0)*b.income,0)+STAFF.reduce((a,p)=>a+(s.staff[p.id]||0)*p.income,0);}
 export function price(b:Building,level:number){return Math.floor(b.base*Math.pow(1.65,level));}
-export function nextQuestion(history:string[],previous?:string){const pool=QUESTIONS.filter(q=>q.id!==previous);const unseen=pool.filter(q=>!history.includes(q.id));const list=unseen.length?unseen:pool;return list[Math.floor(Math.random()*list.length)];}
-export const WORLD_INFO=[{id:"english",name:"The Grand Library",subtitle:"Read. Write. Build.",icon:"📚",status:"Open",color:"#b88759"},{id:"math",name:"Number City",subtitle:"Build a mathematical metropolis.",icon:"🧮",status:"Coming soon",color:"#7395cd"},{id:"science",name:"Discovery Labs",subtitle:"Research inventions and experiments.",icon:"🧪",status:"Coming soon",color:"#83ae8b"},{id:"history",name:"Time Travelers",subtitle:"Rebuild civilizations across time.",icon:"🏛️",status:"Coming soon",color:"#b59a76"}] as const;
+export function nextQuestion(history:string[],previous?:string,questions:Question[]=QUESTIONS){const pool=questions.filter(q=>q.id!==previous);const unseen=pool.filter(q=>!history.includes(q.id));const list=unseen.length?unseen:pool;return list[Math.floor(Math.random()*list.length)];}
