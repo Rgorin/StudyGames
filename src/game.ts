@@ -82,9 +82,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nFor example, Victor states, “‘I loved to tend on [Elizabeth], as I should on a favourite animal’” (20).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -95,9 +95,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nInstead, he appreciates Elizabeth’s “grace both of person and mind,” which relegates Elizabeth to the feminine virtue of refinement, undercutting her abilities to analyze and think for herself (20).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -108,9 +108,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nIn Justine’s defense, Elizabeth cannot reason through the evidence against Justine but can only make proclamations about Justine’s innocence based on relations with her in the past within the home: “‘For my own part, I do not hesitate to say, that, notwithstanding all the evidence produced against her, I believe and rely on her perfect innocence’” (54).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -121,9 +121,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nElizabeth tries to serve as a character witness to Justine’s behavior within the home by stating that Justine “‘nursed Madame Frankenstein, [Elizabeth’s] aunt, in her last illness with the greatest affection and care; and afterwards attended her own mother during a tedious illness [...]’” (54).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -134,9 +134,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nBefore entering the training arena, Maya’s mentor pulls her aside, and she warns, “‘Trusting the wrong ally in there will cost you everything’” (42).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -147,9 +147,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nAs the perimeter wall looms overhead, Leo realizes that the city’s promise of safety is merely “a gilded cage built to keep the districts compliant,” sparking his decision to escape (89).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -160,9 +160,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nElena refuses to participate in the Capitol’s televised broadcast, making her defiance unmistakable to every viewer watching from the outer sectors: “‘I will not play a role in a game designed to divide us’” (115).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -173,9 +173,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nEven when the council threatens to revoke his family's rations, Jonas insists that he “would rather starve in the wild than live on [his] knees” (163).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -186,9 +186,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe rebellion officially begins when Commander Vance addresses the gathered crowd at dawn; he declares, “‘Today, the silence ends’” (204).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -199,9 +199,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nBy the final chapter, Sam understands the true cost of leading the uprising against the regime: “‘Freedom is never handed over; it has to be rebuilt from the ashes’” (278).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -212,8 +212,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAfter the traitors of Animal Farm were slaughtered, Muriel, one of the only animals who could read, narrated the sign to Clover: “‘No animal shall kill any other animal without cause’” (91).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -224,8 +224,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\n“Suppose you had decided to follow Snowball, with his moonshine of windmills – Snowball, who, as we know, was no better than a criminal” states Squealer, tricking the animals into thinking that Snowball was a traitor in a way (55).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "The opening quotation lacks introductory context and the dialogue tag needs appropriate punctuation."
@@ -236,8 +236,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAfter the outer perimeter collapsed, Nora read a warning for the leaders that “‘[n]o sector shall be abandoned while civilians remain inside’” (145).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -248,8 +248,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\n“Think about what would have happened if you had trusted Devon, with his reckless tunnel maps – Devon, who, as we all saw, nearly got the entire squad captured” sneers Warden Cross, convincing the recruits that Devon had endangered them (128).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "The opening quotation lacks introductory context and the dialogue tag needs appropriate punctuation."
@@ -260,8 +260,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAdditionally, Devon drafted several rescue routes through the underground tunnels, though the council dismissed his warnings: “He spoke urgently about ventilation shafts, floodgates, and structural weak points, and had mapped an alternate passage beneath the river to bypass the main checkpoints. Warden Cross offered no strategy of his own, but stated coldly that Devon’s plan was reckless, and ordered the gates sealed” (112).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -467,8 +467,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe basketball player [who scored the winning shot] became an instant hero.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -479,8 +479,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe director [who won the Academy Award for Best Picture] thanked her entire crew during her speech.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -491,8 +491,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe song [which was released last summer] quickly became a global hit.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -503,8 +503,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nSerena Williams [who has won twenty-three Grand Slam singles titles] retired from professional tennis in 2022.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -515,8 +515,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe album [that dropped at midnight] immediately broke streaming records.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -527,8 +527,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe stadium [which was built over a century ago] is scheduled for major renovations next year.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -539,8 +539,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nMacy Gray [whose voice is known for its unique tone] sold out every concert on her tour.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -551,8 +551,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nAthletes [who train at high altitudes] often develop greater cardiovascular endurance.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -563,8 +563,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe novel [which the author spent ten years writing] was adapted into a hit television series.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -575,8 +575,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe actor [who played the lead role in Jumanji] spent months preparing for the character.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -587,8 +587,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nMusicians [whose songs go viral on social media] can reach millions of listeners overnight.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -599,8 +599,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe trophy [which is made of pure gold] is displayed in the team's headquarters.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -611,8 +611,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe band [that performed at Coachella] is gaining popularity worldwide.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -623,8 +623,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe script [which was written in just two weeks] turned out to be a masterpiece.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -635,8 +635,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe Mona Lisa [which hangs behind bulletproof glass at the Louvre] attracts millions of visitors every year.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1213,8 +1213,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nStudents [who submit their assignments early] may revise them before Friday.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1225,8 +1225,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe books [that contain handwritten notes] belong on the top shelf.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1237,8 +1237,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nMy only brother [who lives in Denver] is visiting this weekend.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1249,8 +1249,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe Pacific Ocean [which covers a vast area] borders California.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1261,8 +1261,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nPlayers [whose uniforms are missing] must report to the coach.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1273,8 +1273,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe essay [that received the highest score] will be displayed.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1285,8 +1285,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe Eiffel Tower [which stands in Paris] attracts many visitors.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1297,8 +1297,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nMrs. Carter [who teaches our English class] organized the contest.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1309,8 +1309,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nAnyone [who needs a ride] should sign the form.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1321,8 +1321,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe paintings [that survived the fire] were restored.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1333,8 +1333,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nEarth [which orbits the sun] has one natural satellite.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1345,8 +1345,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe students [whom the committee selected] received awards.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1357,8 +1357,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nOur school principal [who announced the schedule yesterday] greeted the visitors.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1369,8 +1369,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe jacket [that has a broken zipper] is mine.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1381,8 +1381,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nMount Everest [which lies in the Himalayas] attracts experienced climbers.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1393,8 +1393,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nReaders [who enjoy mysteries] might like this novel.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1405,8 +1405,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nThe packages [that arrived this morning] are on the counter.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 0,
     "explanation": "Identifies the noun being discussed; do not add commas."
@@ -1417,8 +1417,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Classify the bracketed relative clause:\nWilliam Shakespeare [who wrote many plays] remains widely studied.",
     "answers": [
-      "Essential — no commas",
-      "Nonessential — set off with commas"
+      "Essential (no commas)",
+      "Nonessential (commas)"
     ],
     "correct": 1,
     "explanation": "Adds extra information; use commas around the clause."
@@ -1429,9 +1429,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nMara discovers that her closest friend has hidden the map, and she admits, “‘I should have told you sooner’” (41).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -1442,9 +1442,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nMara discovers that her closest friend has hidden the map: “‘I should have told you sooner’” (41).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -1455,9 +1455,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nDuring the final rehearsal, the director addresses the nervous cast, and he explains, “‘A mistake does not have to ruin the performance’” (62).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -1468,9 +1468,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nDuring the final rehearsal, the director addresses the nervous cast: “‘A mistake does not have to ruin the performance’” (62).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -1481,9 +1481,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nAfter the bridge collapses, the captain turns to his crew, and he orders, “‘Find another way across the river’” (85).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -1494,9 +1494,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nAfter the bridge collapses, the captain turns to his crew: “‘Find another way across the river’” (85).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -1507,9 +1507,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nWhen the village runs out of supplies, Lena speaks to the council, and she insists, “‘We cannot abandon our neighbors’” (103).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -1520,9 +1520,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nWhen the village runs out of supplies, Lena speaks to the council: “‘We cannot abandon our neighbors’” (103).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -1533,9 +1533,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nBefore leaving the station, Eli makes a promise to his sister, and he says, “‘I will return before winter’” (27).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -1546,9 +1546,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nBefore leaving the station, Eli makes a promise to his sister: “‘I will return before winter’” (27).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -1559,9 +1559,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nAt the end of the trial, the witness finally speaks, and she declares, “‘I saw the entire event’” (119).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 0,
     "explanation": "A dialogue tag introduces the quotation with a comma."
@@ -1572,9 +1572,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nAt the end of the trial, the witness finally speaks: “‘I saw the entire event’” (119).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 2,
     "explanation": "A complete sentence introduces the quotation with a colon."
@@ -1585,9 +1585,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “a promise that could not be broken” (34).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1598,9 +1598,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “the only safe route through the valley” (41).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1611,9 +1611,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “a chance to repair the damage” (48).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1624,9 +1624,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “a reminder of her earlier failure” (55).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1637,9 +1637,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “the beginning of a difficult journey” (62).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1650,9 +1650,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “an unexpected act of kindness” (69).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1663,9 +1663,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “a symbol of the town’s courage” (76).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1676,9 +1676,9 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Identify the blending style:\nThe narrator describes the event as “a decision that changed everything” (83).",
     "answers": [
-      "Introduce with context and a dialogue tag",
-      "Embedded",
-      "Full sentence of context + a colon"
+      "Context + dialogue tag",
+      "Embedded in sentence",
+      "Full sentence + colon"
     ],
     "correct": 1,
     "explanation": "The quotation is integrated into the writer’s sentence."
@@ -1689,8 +1689,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nMara discovers that her closest friend has hidden the map, and she admits, “‘I should have told you sooner’” (41).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -1701,8 +1701,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nMara discovers that her closest friend has hidden the map, and she admits “‘I should have told you sooner’” (41).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "A dialogue tag requires a comma before the quotation."
@@ -1713,8 +1713,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nDuring the final rehearsal, the director addresses the nervous cast, and he explains, “‘A mistake does not have to ruin the performance’” (62).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -1725,8 +1725,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nDuring the final rehearsal, the director addresses the nervous cast, and he explains “‘A mistake does not have to ruin the performance’” (62).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "A dialogue tag requires a comma before the quotation."
@@ -1737,8 +1737,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAfter the bridge collapses, the captain turns to his crew, and he orders, “‘Find another way across the river’” (85).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -1749,8 +1749,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAfter the bridge collapses, the captain turns to his crew, and he orders “‘Find another way across the river’” (85).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "A dialogue tag requires a comma before the quotation."
@@ -1761,8 +1761,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nWhen the village runs out of supplies, Lena speaks to the council, and she insists, “‘We cannot abandon our neighbors’” (103).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -1773,8 +1773,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nWhen the village runs out of supplies, Lena speaks to the council, and she insists “‘We cannot abandon our neighbors’” (103).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "A dialogue tag requires a comma before the quotation."
@@ -1785,8 +1785,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nBefore leaving the station, Eli makes a promise to his sister, and he says, “‘I will return before winter’” (27).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -1797,8 +1797,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nBefore leaving the station, Eli makes a promise to his sister, and he says “‘I will return before winter’” (27).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "A dialogue tag requires a comma before the quotation."
@@ -1809,8 +1809,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAt the end of the trial, the witness finally speaks, and she declares, “‘I saw the entire event’” (119).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 0,
     "explanation": "The quotation is integrated with context and a citation."
@@ -1821,8 +1821,8 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Is this quotation properly blended?\nAt the end of the trial, the witness finally speaks, and she declares “‘I saw the entire event’” (119).",
     "answers": [
-      "Properly blended",
-      "Improperly blended"
+      "Correct blending",
+      "Incorrect blending"
     ],
     "correct": 1,
     "explanation": "A dialogue tag requires a comma before the quotation."
@@ -1973,10 +1973,10 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Which word is a subordinating conjunction?",
     "answers": [
-      "But",
+      "However",
       "Although",
-      "And",
-      "Or"
+      "Therefore",
+      "Moreover"
     ],
     "correct": 1,
     "explanation": "Although introduces a dependent clause."
@@ -2057,10 +2057,10 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Which is the strongest claim about perseverance?",
     "answers": [
-      "The character faces problems.",
-      "The book has an ending.",
-      "Perseverance allows the character to overcome setbacks and gain confidence.",
-      "There are many chapters."
+      "Perseverance makes every problem disappear.",
+      "Perseverance prevents characters from needing help.",
+      "Perseverance builds confidence through setbacks.",
+      "Perseverance means avoiding difficult choices."
     ],
     "correct": 2,
     "explanation": "A strong claim is specific and arguable."
@@ -2071,10 +2071,10 @@ export const QUESTIONS:Question[]=[
     "difficulty": "Medium",
     "text": "Which evidence best supports a claim that a character is loyal?",
     "answers": [
-      "The character wears a blue coat.",
-      "The character stays to help a friend despite danger.",
-      "The setting is a small town.",
-      "The story begins in winter."
+      "The character buys a blue coat before leaving town.",
+      "The character helps a friend despite danger.",
+      "The character walks through town after the storm.",
+      "The character reads a letter before going home."
     ],
     "correct": 1,
     "explanation": "The action directly demonstrates loyalty."
@@ -2086,9 +2086,9 @@ export const QUESTIONS:Question[]=[
     "text": "Which sentence provides reasoning?",
     "answers": [
       "The author writes, ‘She stayed’ (42).",
-      "The story takes place at night.",
-      "Her decision to stay despite the danger demonstrates loyalty to her friend.",
-      "The character is named Maya."
+      "The story takes place at night near the village.",
+      "Staying despite danger demonstrates loyalty.",
+      "Maya is introduced as the main character."
     ],
     "correct": 2,
     "explanation": "Reasoning explains how evidence supports a claim."
@@ -2116,3 +2116,5 @@ export function adaptiveQuestion(s:Save,previous?:string,bank:Question[]=QUESTIO
  const list=due.length?due:unseen.length?unseen:review.length?review:missed.length?missed:pool;
  return list[Math.floor(Math.random()*list.length)];
 }
+
+export function shuffleQuestion(q:Question):Question{const entries=q.answers.map((answer,index)=>({answer,index}));for(let i=entries.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[entries[i],entries[j]]=[entries[j],entries[i]];}return {...q,answers:entries.map(e=>e.answer),correct:entries.findIndex(e=>e.index===q.correct)};}
