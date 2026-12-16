@@ -3297,9 +3297,9 @@
             if(gameState!=="PLAYING")return;
             if(left)keys.left=true;if(right)keys.right=true;
             if(jump){keys.jumpHeld=true;if(!repeat)triggerJump();}
-            if(!repeat){if(code==="ShiftLeft"||code==="ShiftRight"||code==="KeyX")triggerAirDash();if(code==="KeyF"||code==="KeyC")triggerShieldParry();if(code==="KeyE"||code==="KeyQ")triggerSkinAbility();}
+            if(!repeat){if(code==="ShiftLeft"||code==="ShiftRight"||code==="KeyX"||code==="KeyE"||code==="KeyK")triggerAirDash();if(code==="KeyF"||code==="KeyC"||code==="KeyJ")triggerShieldParry();if(code==="KeyQ")triggerSkinAbility();}
         }
-        const controlCodes=new Set(["ArrowLeft","ArrowRight","ArrowUp","KeyA","KeyD","KeyW","Space","ShiftLeft","ShiftRight","KeyX","KeyF","KeyC","KeyE","KeyQ"]);
+        const controlCodes=new Set(["ArrowLeft","ArrowRight","ArrowUp","KeyA","KeyD","KeyW","Space","ShiftLeft","ShiftRight","KeyX","KeyF","KeyC","KeyE","KeyQ","KeyK","KeyJ"]);
         window.addEventListener("keydown",e=>{if(controlCodes.has(e.code)){e.preventDefault();controlKey(e.code,true,e.repeat);}});
         window.addEventListener("keyup",e=>{if(controlCodes.has(e.code)){e.preventDefault();controlKey(e.code,false);}});
         window.addEventListener("blur",()=>Object.keys(keys).forEach(k=>keys[k]=false));
