@@ -33,8 +33,8 @@ const SESSION_KEY="studygames-profile-session";
 const SYNC_KEY="studygames-sync-checkpoint";
 function checkpoint(id:string,revision:number,snapshot:string){try{localStorage.setItem(SYNC_KEY,JSON.stringify({id,revision,snapshot}))}catch{}}
 function storedSession():Session|null{try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");return s&&typeof s.id==="string"&&typeof s.name==="string"&&typeof s.token==="string"?s:null}catch{return null}}
-export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>){
- const [session,setSession]=useState<Session|null>(storedSession);
+export function useCloudProfile(save:Save,setSave:Dispatch<SetStateAction<Save>>,enabled=true){
+ const [session,setSession]=useState<Session|null>(()=>enabled?storedSession():null);
  const [status,setStatus]=useState<SyncStatus>(session?"connecting":"local");
  const sessionRef=useRef(session),saveRef=useRef(save),ready=useRef(false),inFlight=useRef(false),revision=useRef(0),lastSent=useRef("");
  saveRef.current=save;sessionRef.current=session;
