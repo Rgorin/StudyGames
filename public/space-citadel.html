@@ -3291,6 +3291,19 @@
         bindTouchButton("touch-block", () => triggerShieldParry());
         bindTouchButton("touch-ability", () => triggerSkinAbility());
 
+        function controlKey(code,down,repeat=false){
+            const left=code==="ArrowLeft"||code==="KeyA",right=code==="ArrowRight"||code==="KeyD",jump=code==="Space"||code==="ArrowUp"||code==="KeyW";
+            if(!down){if(left)keys.left=false;if(right)keys.right=false;if(jump)keys.jumpHeld=false;return;}
+            if(gameState!=="PLAYING")return;
+            if(left)keys.left=true;if(right)keys.right=true;
+            if(jump){keys.jumpHeld=true;if(!repeat)triggerJump();}
+            if(!repeat){if(code==="ShiftLeft"||code==="ShiftRight"||code==="KeyX")triggerAirDash();if(code==="KeyF"||code==="KeyC")triggerShieldParry();if(code==="KeyE"||code==="KeyQ")triggerSkinAbility();}
+        }
+        const controlCodes=new Set(["ArrowLeft","ArrowRight","ArrowUp","KeyA","KeyD","KeyW","Space","ShiftLeft","ShiftRight","KeyX","KeyF","KeyC","KeyE","KeyQ"]);
+        window.addEventListener("keydown",e=>{if(controlCodes.has(e.code)){e.preventDefault();controlKey(e.code,true,e.repeat);}});
+        window.addEventListener("keyup",e=>{if(controlCodes.has(e.code)){e.preventDefault();controlKey(e.code,false);}});
+        window.addEventListener("blur",()=>Object.keys(keys).forEach(k=>keys[k]=false));
+        window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==="space-key"&&controlCodes.has(e.data.code))controlKey(e.data.code,!!e.data.down,!!e.data.repeat);if(e.data?.type==="space-release")Object.keys(keys).forEach(k=>keys[k]=false);});
         let studyPending=false,studyPrevious="PLAYING",profileLoaded=false;
         function requestStudyChallenge(reason){if(studyPending||window.parent===window)return;studyPending=true;studyPrevious=gameState;gameState="STUDY";Object.keys(keys).forEach(k=>keys[k]=false);window.parent.postMessage({type:"space-challenge",reason},location.origin);}
         window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==="space-init"&&!profileLoaded){profileLoaded=true;loadProgress(JSON.stringify(e.data.progress||{}));updateHUD();}if(e.data?.type==="space-resume"&&studyPending){studyPending=false;gameState=studyPrevious;Object.keys(keys).forEach(k=>keys[k]=false);player.invulnTimer=100;if(e.data.correct){coins+=25;saveProgress();updateHUD();}}});
