@@ -1,6 +1,19 @@
-# StudyGames — The Grand Library
+# StudyGames — English Library + Social Studies Tycoon
 
-A top-down library tycoon where answering ENG130 English review questions funds rooms, furniture, staff, and upgrades. The game has 161 built-in questions and can load questions from Google Sheets.
+Two independent games: a library tycoon where answering ENG130 English review questions funds rooms, furniture, staff, and upgrades, and a social studies civilization tycoon. The game has 161 built-in questions and can load questions from Google Sheets.
+
+
+## Social Studies — Empire of Eras
+
+The arcade has a **second, independent historical city tycoon**, alongside the existing English Grand Library. From the game-selection screen, choose **Empire of Eras** to play.
+
+- Twelve unlockable landmarks across the Ancient World, Classical Age, Middle Ages, Renaissance, Scientific Revolution, Industrial Age, and Modern World.
+- Upgrade each building to increase passive coin income. Correct social studies answers earn extra coins and XP. The game tracks accuracy, streaks, and six milestones.
+- Social studies progress saves in the browser at `studygames-history-v1`, independently of the English save. **History saves are currently device-local**; the English cloud profile does not synchronize history progress.
+- The initial eight sample questions are in [`src/historyQuestions.ts`](./src/historyQuestions.ts). Add the user's supplied social studies questions **there**, never to `src/game.ts` (English).
+- The social studies tycoon requests `GET /api/questions?subject=history` and can optionally use a **separate** Google Apps Script deployment via Vercel's `STUDYGAMES_HISTORY_SHEET_API_URL` environment variable. Until configured, the game uses its included history questions. The existing `STUDYGAMES_SHEET_API_URL` remains English-only.
+- The history Google Apps Script response must use `{ "questions": [...] }`, with each question containing `id`, `topic`, `difficulty` (Easy/Medium/Hard), `text`, `answers` (2–4 strings), `correct` (zero-based index), and `explanation`.
+- Keep each history question's ID unique and stable across updates, so mastery/previously-missed tracking stays consistent.
 
 ## Save your progress — cloud profiles
 
