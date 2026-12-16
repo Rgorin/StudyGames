@@ -2,8 +2,10 @@
 // The Google Apps Script URL is stored in a Vercel environment variable, not in browser code.
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
-  const endpoint = process.env.STUDYGAMES_SHEET_API_URL;
-  if (!endpoint) return res.status(503).json({ error: "Google Sheets question bank is not configured." });
+  const subject = String(req.query?.subject || "english").toLowerCase();
+  if (!["english", "history"].includes(subject)) return res.status(400).json({ error: "Invalid subject" });
+  const endpoint = subject === "history" ? process.env.STUDYGAMES_HISTORY_SHEET_API_URL : process.env.STUDYGAMES_SHEET_API_URL;
+  if (!endpoint) return res.status(503).json({ error: "The requested subject question bank is not configured." });
   let url;
   try { url = new URL(endpoint); } catch { return res.status(500).json({ error: "Invalid server configuration" }); }
   if (url.protocol !== "https:" || url.hostname !== "script.google.com" || !url.pathname.startsWith("/macros/s/") || !url.pathname.endsWith("/exec")) {
