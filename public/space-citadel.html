@@ -1604,7 +1604,6 @@
             player.dashTimer = 0;
             homingProjectiles = [];
             showToast(reasonText, "⚠️");
-            studyChallenge(reasonText);
             requestStudyChallenge(reasonText);
         }
 
@@ -3292,12 +3291,9 @@
         bindTouchButton("touch-block", () => triggerShieldParry());
         bindTouchButton("touch-ability", () => triggerSkinAbility());
 
-        let studyPending=false,studyPrevious="PLAYING";
+        let studyPending=false,studyPrevious="PLAYING",profileLoaded=false;
         function requestStudyChallenge(reason){if(studyPending||window.parent===window)return;studyPending=true;studyPrevious=gameState;gameState="STUDY";Object.keys(keys).forEach(k=>keys[k]=false);window.parent.postMessage({type:"space-challenge",reason},location.origin);}
-        window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==="space-resume"&&studyPending){studyPending=false;gameState=studyPrevious;Object.keys(keys).forEach(k=>keys[k]=false);player.invulnTimer=100;if(e.data.correct){coins+=25;saveProgress();updateHUD();}}});
-        let studyPending=false,previousState="PLAYING";
-        function studyChallenge(reason){if(studyPending)return;studyPending=true;previousState=gameState;gameState="STUDY";window.parent.postMessage({type:"space-challenge",reason},location.origin);}
-        window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==="space-init"){loadProgress(JSON.stringify(e.data.progress||{}));updateHUD();}if(e.data?.type==="space-resume"&&studyPending){studyPending=false;gameState=previousState;player.invulnTimer=100;if(e.data.correct){coins+=25;saveProgress();updateHUD();}}});
+        window.addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent)return;if(e.data?.type==="space-init"&&!profileLoaded){profileLoaded=true;loadProgress(JSON.stringify(e.data.progress||{}));updateHUD();}if(e.data?.type==="space-resume"&&studyPending){studyPending=false;gameState=studyPrevious;Object.keys(keys).forEach(k=>keys[k]=false);player.invulnTimer=100;if(e.data.correct){coins+=25;saveProgress();updateHUD();}}});
         function mainLoop(now) {
             const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
             lastFrameTime = now;
