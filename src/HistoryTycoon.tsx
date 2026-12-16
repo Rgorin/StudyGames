@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {ArrowLeft,BookOpen,Check,Coins,Landmark,Lock,RotateCcw,TrendingUp,X} from "lucide-react";
 import type {Question} from "./game";
+import {HISTORY_QUESTIONS} from "./historyQuestions";
 
 type Structure={id:string;name:string;description:string;era:string;cost:number;income:number;icon:string;color:string;required?:string};
 type HistorySave={coins:number;xp:number;buildings:Record<string,number>;answered:number;correct:number;streak:number;history:string[];misses:string[];lastSaved:number};
@@ -19,16 +20,6 @@ const BUILDINGS:Structure[]=[
 {id:"factory",name:"Industrial Works",description:"New machinery transforms production.",era:"Industrial Age",cost:26000,income:630,icon:"▥",color:"#777f8a",required:"observatory"},
 {id:"museum",name:"World History Museum",description:"Celebrate the history of the whole civilization.",era:"Modern World",cost:45000,income:1050,icon:"◆",color:"#b8a079",required:"factory"}
 ];
-const BUILT_IN:Question[]=[
-{id:"hist-1",topic:"Early Civilizations",difficulty:"Easy",text:"Why did many early civilizations develop along rivers?",answers:["Rivers provided water and fertile soil","Rivers prevented all invasions","Rivers made farming impossible","Rivers eliminated the need for trade"],correct:0,explanation:"Rivers supported irrigation, agriculture, and transportation."},
-{id:"hist-2",topic:"Ancient Greece",difficulty:"Easy",text:"Which Greek city-state is closely associated with the development of direct democracy?",answers:["Sparta","Athens","Troy","Corinth"],correct:1,explanation:"Eligible citizens in Athens voted directly on public matters."},
-{id:"hist-3",topic:"Ancient Rome",difficulty:"Medium",text:"What was an important feature of the Roman Republic?",answers:["No written laws","Citizens elected representatives","The emperor held all power","Every resident could vote"],correct:1,explanation:"The Republic used elected officials and representative institutions."},
-{id:"hist-4",topic:"Trade Routes",difficulty:"Medium",text:"Besides goods, what spread along Silk Road trade networks?",answers:["Only currency","Ideas, religions, and technologies","Modern factory machinery","Universal laws"],correct:1,explanation:"Trade connected societies and helped cultural exchange."},
-{id:"hist-5",topic:"Middle Ages",difficulty:"Easy",text:"Under European feudalism, nobles commonly granted land in exchange for what?",answers:["Military service and loyalty","Factory jobs","Voting rights","Ocean navigation"],correct:0,explanation:"Land grants formed relationships of loyalty and service."},
-{id:"hist-6",topic:"Renaissance",difficulty:"Medium",text:"Which invention helped accelerate the spread of books and new ideas in Europe?",answers:["The steam engine","The printing press","The telegraph","The airplane"],correct:1,explanation:"Movable-type printing made books much easier to reproduce."},
-{id:"hist-7",topic:"Scientific Revolution",difficulty:"Medium",text:"What approach became especially important during the Scientific Revolution?",answers:["Rejecting observation","Experimentation and evidence","Banning mathematics","Relying only on tradition"],correct:1,explanation:"Scientific inquiry emphasized testable ideas and observation."},
-{id:"hist-8",topic:"Industrial Revolution",difficulty:"Easy",text:"What was a major effect of the Industrial Revolution?",answers:["A return to small-scale farming everywhere","Rapid urbanization and factory production","The disappearance of trade","An end to technological change"],correct:1,explanation:"Factories and new technologies drew workers into growing cities."}
-];
 const initial=():HistorySave=>({coins:150,xp:0,buildings:{camp:1},answered:0,correct:0,streak:0,history:[],misses:[],lastSaved:Date.now()});
 function load():HistorySave{try{const stored=JSON.parse(localStorage.getItem(KEY)||"null");if(stored&&typeof stored.coins==="number"&&stored.buildings&&typeof stored.buildings==="object")return {...initial(),...stored}}catch{}return initial()}
 const number=(n:number)=>Math.floor(n).toLocaleString();
@@ -37,10 +28,10 @@ const income=(s:HistorySave)=>BUILDINGS.reduce((sum,b)=>sum+(s.buildings[b.id]||
 const owned=(s:HistorySave)=>BUILDINGS.filter(b=>(s.buildings[b.id]||0)>0).length;
 export default function HistoryTycoon({onExit}:{onExit:()=>void}){
  const [save,setSave]=useState<HistorySave>(load);
- const [questions,setQuestions]=useState<Question[]>(BUILT_IN);
+ const [questions,setQuestions]=useState<Question[]>(HISTORY_QUESTIONS);
  const [source,setSource]=useState("Starter questions");
  const [tab,setTab]=useState<"build"|"study"|"milestones">("build");
- const [question,setQuestion]=useState<Question>(()=>BUILT_IN[0]);
+ const [question,setQuestion]=useState<Question>(()=>HISTORY_QUESTIONS[0]);
  const [answer,setAnswer]=useState<number|null>(null);
  const [notice,setNotice]=useState("");
  const [selected,setSelected]=useState<string|null>(null);
