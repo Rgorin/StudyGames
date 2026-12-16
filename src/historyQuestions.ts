@@ -1,0 +1,14 @@
+import type {Question} from "./game";
+
+// Social studies questions live here, separate from the English ENG130 question bank.
+// New questions can be added directly to this array.
+export const HISTORY_QUESTIONS:Question[]=[
+{id:"hist-1",topic:"Early Civilizations",difficulty:"Easy",text:"Why did many early civilizations develop along rivers?",answers:["Rivers provided water and fertile soil","Rivers prevented all invasions","Rivers made farming impossible","Rivers eliminated the need for trade"],correct:0,explanation:"Rivers supported irrigation, agriculture, and transportation."},
+{id:"hist-2",topic:"Ancient Greece",difficulty:"Easy",text:"Which Greek city-state is closely associated with the development of direct democracy?",answers:["Sparta","Athens","Troy","Corinth"],correct:1,explanation:"Eligible citizens in Athens voted directly on public matters."},
+{id:"hist-3",topic:"Ancient Rome",difficulty:"Medium",text:"What was an important feature of the Roman Republic?",answers:["No written laws","Citizens elected representatives","The emperor held all power","Every resident could vote"],correct:1,explanation:"The Republic used elected officials and representative institutions."},
+{id:"hist-4",topic:"Trade Routes",difficulty:"Medium",text:"Besides goods, what spread along Silk Road trade networks?",answers:["Only currency","Ideas, religions, and technologies","Modern factory machinery","Universal laws"],correct:1,explanation:"Trade connected societies and helped cultural exchange."},
+{id:"hist-5",topic:"Middle Ages",difficulty:"Easy",text:"Under European feudalism, nobles commonly granted land in exchange for what?",answers:["Military service and loyalty","Factory jobs","Voting rights","Ocean navigation"],correct:0,explanation:"Land grants formed relationships of loyalty and service."},
+{id:"hist-6",topic:"Renaissance",difficulty:"Medium",text:"Which invention helped accelerate the spread of books and new ideas in Europe?",answers:["The steam engine","The printing press","The telegraph","The airplane"],correct:1,explanation:"Movable-type printing made books much easier to reproduce."},
+{id:"hist-7",topic:"Scientific Revolution",difficulty:"Medium",text:"What approach became especially important during the Scientific Revolution?",answers:["Rejecting observation","Experimentation and evidence","Banning mathematics","Relying only on tradition"],correct:1,explanation:"Scientific inquiry emphasized testable ideas and observation."},
+{id:"hist-8",topic:"Industrial Revolution",difficulty:"Easy",text:"What was a major effect of the Industrial Revolution?",answers:["A return to small-scale farming everywhere","Rapid urbanization and factory production","The disappearance of trade","An end to technological change"],correct:1,explanation:"Factories and new technologies drew workers into growing cities."}
+];
